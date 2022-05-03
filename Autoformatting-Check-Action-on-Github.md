@@ -1,4 +1,4 @@
-Upon code push/pull request, Github will automatically check if the code complies with the Clang-Format. If not, a failure message would occur.
+Upon code push/pull request, Github will automatically check if the code complies with the Clang format. If not, a failure message would occur. The check is for hpp/cpp files under the `src` folder only.
 
 In order to make the code pass, make sure autoformatting is set up properly in VS Code:
 * Search "settings" and select Preferences: Open Settings (JSON)
