@@ -1,6 +1,6 @@
 Upon code push/pull request, Github will automatically check if the code complies with the Clang-Format. If not, a failure message would occur.
 
-In order to make the code pass, make sure autoformatting is set up properly in Github:
+In order to make the code pass, make sure autoformatting is set up properly in VS Code:
 * Search "settings" and select Preferences: Open Settings (JSON)
 * Enter the following in the settings JSON and save 
 
