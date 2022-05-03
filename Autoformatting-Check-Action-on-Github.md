@@ -10,4 +10,5 @@ In order to make the code pass, make sure autoformatting is set up properly in G
     "editor.formatOnSave": true,
 }
 `
+
 If the autoformat github action fails upon push despite the above settings, install clang-format by using `pip3 install clang-format==13` and then run `clang-format -i ./src/*.cpp ./src/*.hpp ./src/**/*.cpp ./src/**/*.hpp` in terminal to manually autoformat the source files and retry pushing the code. 
