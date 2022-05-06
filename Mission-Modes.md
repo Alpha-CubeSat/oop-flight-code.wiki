@@ -1,19 +1,21 @@
 # Mission Mode Class
 
-`virtual void transition_to()`
+## Class Contents
+
+### `virtual void transition_to()`
 * Sets all relevant settings in the SFR. Optionally sets the start time of the mode
 
-`virtual void dispatch()`
+### `virtual void dispatch()`
 * Checks exit conditions
 
-`float start_time`
-`void set_start_time(float new_start_time)`
+### `float start_time`
+### `void set_start_time(float new_start_time)`
 * Stores when the mission mode started
 
-`virtual int get_id()`
+### `virtual int get_id()`
 * Returns numerical representation of mode for comparisons
 
-`virtual mode_type get_type()`
+### `virtual mode_type get_type()`
 * Returns either NORMAL, TRANSMIT, LP, or OTHER
 
 # Mission Mode State Machine
