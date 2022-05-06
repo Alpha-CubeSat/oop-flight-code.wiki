@@ -2,14 +2,14 @@
 A whole IMU report consists of multiple IMU fragments(number varies). We need multiple downlinks to downlink each IMU report fragment (70 Bytes each with every byte represented in Hex). The IMU report fragments will be downlinked after we successfully downlinked the gyro data(gyro-x, gyro-y, gyro-z) to the imu_dlink buffer(insert link). We downlink one fragment every command cycle and stop downlinking until the buffer(imu_dlink buffer) that we popped data from becomes empty. We didn’t expect the number of fragments to exceed the maximum capacity we set for it given we won’t downlink too much data, but we’ve taken care of this situation. 
 
 ### IMU Downlink Report Fragment Structure 
-Priority: 1(insert normal report doc about the priority stuff)
+Priority: 1(insert normal report doc about the priority stuff) 
 Sent: 70 Bytes (140 digits)
 Report ID: 18 (in Hex, 1 Byte)
 Fragment Number: starting from 00 (in Hex, 1 Byte)
 Cycle the following  content:
-* X-gyro value (in Hex, 1 Byte)
-* Y-gyro value (in Hex, 1 Byte)
-* Z-gyro value (in Hex, 1 Byte)
+* Gyro-x value (in Hex, 1 Byte)
+* Gyro-y value (in Hex, 1 Byte)
+* Gyro-z value (in Hex, 1 Byte)
 22 complete cycles with 2 digits left over at the end
 No endmark right now(if yes, expect to be FD in Hex, 1 Byte)
 Example: 
