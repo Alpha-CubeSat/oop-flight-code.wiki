@@ -16,7 +16,7 @@ Example: <br>
 Given that we have 70 bytes, the report ID is 18, the fragment id is 00, the gyro-x value, gyro-y, and gyro-z values are all 7F, this report fragment should look like:
 `58007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F`
 
-How flight code process IMU Downlink Report in each command cycle: <br>
+### How flight code process IMU Downlink Report in each command cycle
 1. `In MainControlLoop.cpp`, the `imudownlink_report_monitor` object will be called on the `execute_on_time()` function to start executing the IMU downlink report monitor;
 1. `IMUDownlinkReportMonitor::execute()` in `IMUDownlinkReportMonitor.cpp` will be called;
 1. The IMU report fragment will be downlinked if both `sfr::imu::report_downlinked` and `sfr::imu::report_written` are both true;
