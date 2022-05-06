@@ -23,17 +23,17 @@ How flight code process IMU Downlink Report in each command cycle: <br>
    * To make `sfr::imu::report_downlinked` `true`, we need `sfr::rockblock::downlink_report_type` be equal to `report_type::imu_report` in `RockblockControlTask::dispatch_process_mt_status()` function, so that the we know it’s time to downlink the IMU report;
    * To make  `sfr::imu::report_written` be `true`, we need to have IMU data be downlinked to the `imu_dlink` buffer for 60 seconds after successful deployment, which is indicated inside the `IMUDownlink::execute()` function;
 1. Inside the `IMUDownlinkReportMonitor::execute()`, function `create_imu_downlink_report(int fragment_number)` will be called to create one IMU downlink report fragment from the `imu_dlink` buffer
-1. * Inside the `create_imu_downlink_report(int fragment_number)` function, we first push the IMU report ID to the `sfr::rockblock::imu_report`. The number will be pushed in decimal because it will be later convert to Hex in ground station side;
-1. * Then we will push the fragment number to the `sfr::rockblock::imu_report`;
-1. * Then we will push the gyro-x, gyro-y, gyro-z values in order to the `sfr::rockblock::imu_report`; 
-1. * The gyro values will be popped out from the `imu_dlink` buffer as well; 
-1. * We will have 22 complete cycles with 2 digits left over at the end;
+   * Inside the `create_imu_downlink_report(int fragment_number)` function, we first push the IMU report ID to the `sfr::rockblock::imu_report`. The number will be pushed in decimal because it will be later convert to Hex in ground station side;
+   * Then we will push the fragment number to the `sfr::rockblock::imu_report`;
+   * Then we will push the gyro-x, gyro-y, gyro-z values in order to the `sfr::rockblock::imu_report`; 
+   * The gyro values will be popped out from the `imu_dlink` buffer as well; 
+   * We will have 22 complete cycles with 2 digits left over at the end;
 1. After successfully creation of one report fragment, `sfr::imu::report_ready` will become true to indicate successful downlinking; 
 1. `report_downlinked` will be set to `false` for the next downlink cycle;
 1. Outside the function `create_imu_downlink_report(int fragment_number)`, `sfr::imu::fragment_number` will be increased for the next fragment downlink;
 1. We will continue downlinking the IMU report fragment until: the `imu_dlink` buffer is empty, indicated by `sfr::imu::imu_dlink.size() == 0`; OR  the current fragment number is greater than the maximum number of fragments we could have, indicated by `sfr::imu::fragment_number >= sfr::imu::max_fragments`:
-1. * In the first case, if `sfr::imu::imu_dlink.size()` is 0, the `imu_downlink` buffer is empty and all fragments have been downlinked. Then `sfr::imu::report_ready` will be set to false so that in the `RockblockReportMonitor::schedule_report()` function so that the main control logic knows it’s not the time to downlink the IMU report;
-1. * In the second case, if `sfr::imu::fragment_number` is greater or reaches `sfr::imu::max_fragments`, we have reached the maximum capacity we could have for the fragments. Then `sfr::imu::report_ready` will be set to false so that in the `RockblockReportMonitor::schedule_report()` function so that the main control logic knows it’s not the time to downlink the IMU report. And `sfr::imu::fragment_number` will be reset to 0.
+   * In the first case, if `sfr::imu::imu_dlink.size()` is 0, the `imu_downlink` buffer is empty and all fragments have been downlinked. Then `sfr::imu::report_ready` will be set to false so that in the `RockblockReportMonitor::schedule_report()` function so that the main control logic knows it’s not the time to downlink the IMU report;
+   * In the second case, if `sfr::imu::fragment_number` is greater or reaches `sfr::imu::max_fragments`, we have reached the maximum capacity we could have for the fragments. Then `sfr::imu::report_ready` will be set to false so that in the `RockblockReportMonitor::schedule_report()` function so that the main control logic knows it’s not the time to downlink the IMU report. And `sfr::imu::fragment_number` will be reset to 0.
 
 Testing:
 Refer to IMU Downlink Report Testing
