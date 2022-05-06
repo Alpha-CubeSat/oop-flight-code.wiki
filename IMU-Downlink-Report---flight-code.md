@@ -17,8 +17,8 @@ Given that we have 70 bytes, the report ID is 18, the fragment id is 00, the gyr
 `58007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F`
 
 How flight code process IMU Downlink Report in each command cycle: <br>
-1. `In MainControlLoop.cpp`, the `imudownlink_report_monitor` object will be called on the `execute_on_time()` function to start executing the IMU downlink report monitor;
-2. `IMUDownlinkReportMonitor::execute()` in `IMUDownlinkReportMonitor.cpp` will be called;
+1. 1. `In MainControlLoop.cpp`, the `imudownlink_report_monitor` object will be called on the `execute_on_time()` function to start executing the IMU downlink report monitor;
+1. 2. `IMUDownlinkReportMonitor::execute()` in `IMUDownlinkReportMonitor.cpp` will be called;
 3. The IMU report fragment will be downlinked if both `sfr::imu::report_downlinked` and `sfr::imu::report_written` are both true;
 * To make `sfr::imu::report_downlinked` `true`, we need `sfr::rockblock::downlink_report_type` be equal to `report_type::imu_report` in `RockblockControlTask::dispatch_process_mt_status()` function, so that the we know it’s time to downlink the IMU report;
 * To make  `sfr::imu::report_written` be `true`, we need to have IMU data be downlinked to the `imu_dlink` buffer for 60 seconds after successful deployment, which is indicated inside the `IMUDownlink::execute()` function;
