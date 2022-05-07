@@ -1,5 +1,3 @@
-# Mission Mode Class
-
 ## Class Contents
 
 ### `virtual void transition_to()`
@@ -21,6 +19,16 @@
 # Mission Mode State Machine
 
 ## Description of settings
+
+### Exchange between Low Power and Non-Low Power Modes
+* If currently in an Low Power mode, exit is the voltage sensor readings are valid and greater than 3.9V
+* If currently in a Non-Low Power Mode, exit if voltage sensor readings are invalid OR voltage sensor readings are invalid and below 3.75V
+
+### Exchange between ACS and Non-ACS modes
+* If currently in an ACS mode, exit if the ACS mode max time has been reached
+* If currently in non ACS mode, exit if the orbit time minus the ACS mode max time has been reached
+
+For example, if the orbit period is 100 minutes and the ACS mode max time is 5 minutes, exit the ACS mode after 5 minutes and the non ACS mode after 55 minutes. 
 
 ### Initialization
 
