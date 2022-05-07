@@ -3,7 +3,7 @@
 
 | Index              | Data                    | Min (if applicable) | Max (if applicable) |
 | ------------------ | ----------------------- | ------------------- | ------------------- |
-| 0                  | 253 (normel report flag)| N/A                 | N/A                 |
+| 0                  | 99 (flag in decimal).   | N/A                 | N/A                 |
 | 1                  | photoresistor covered   |                     |                     |
 | 2                  | button pressed          |                     |                     |
 | 3                  | mission mode            |                     |                     |
