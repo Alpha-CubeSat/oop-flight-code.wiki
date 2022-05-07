@@ -1,4 +1,7 @@
-**<center> Normal Report</center>**
+# Introduction
+The Normal report downlinks a variety of satellite-specific general data. The specific values and data points from the sensors and Rockblok can be found in the table below.
+
+# Normal Report Structure
 *Format for downlinked data.*
 
 | Index              | Data                    | Min (if applicable) | Max (if applicable) |
@@ -43,3 +46,5 @@
 | ...                | opcodes of received commands|                     |                     |
 | report.size() - 2  | 254 (end flag 1)        |                     |                     |
 | report.size() - 2  | 255 (end flag 2)        |                     |                     |
+
+# Flight Code Processing
