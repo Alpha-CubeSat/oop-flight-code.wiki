@@ -1,1 +1,0 @@
-This is the page for the Rockblock Report Monitor.
