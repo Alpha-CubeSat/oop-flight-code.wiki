@@ -30,6 +30,17 @@
 
 For example, if the orbit period is 100 minutes and the ACS mode max time is 5 minutes, exit the ACS mode after 5 minutes and the non ACS mode after 55 minutes. 
 
+### RockBLOCK Functionality
+* Downlinks if downlink period has been reached and in a transmit mode (normal report)
+* Downlinks if in a transmit mode and report is ready (imu and camera reports)
+* If RockBLOCK downlink hard faults once exit the transmit mode
+* In low power mode only allow normal reports 
+* One downlink period but alternate between the types of reports
+* Reset downlink period if
+    * have been checking signal quality for 1 minute
+    * successfully downlinked
+    * hard fault
+
 ### Initialization
 
 **Exit conditions for Boot:**
@@ -57,14 +68,14 @@ For example, if the orbit period is 100 minutes and the ACS mode max time is 5 m
     <tr>
       <td>Alive Signal</td>
       <td align="left">This mode allows us to communicate with the CubeSat at one time before the ACS is activated.</td>
-      <td align="left">Downlink period of X minutes</td>
+      <td align="left">Attempting to successfully downlink once</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Low Power Alive Signal</td>
       <td align="left">This is the power saving version of Alive Signal.</td>
-      <td align="left">Downlink period of X minutes</td>
+      <td align="left">Attempting to successfully downlink once</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
@@ -87,14 +98,14 @@ For example, if the orbit period is 100 minutes and the ACS mode max time is 5 m
     <tr>
       <td>Detumble & Spin</td>
       <td align="left">This mode gives an opportunity for spin stabilization at the beginning of the mission.</td>
-      <td align="left">Off</td>
+      <td align="left">Sleep mode</td>
       <td align="left">Detumble & Spin</td>
       <td align="left">On</td>
     </tr>
     <tr>
       <td>Low Power Detumble & Spin</td>
       <td align="left">This is the power saving version of Detumble & Spin.</td>
-      <td align="left">Off</td>
+      <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
@@ -280,28 +291,28 @@ For example, if the orbit period is 100 minutes and the ACS mode max time is 5 m
     <tr>
       <td>Turn on Camera</td>
       <td align="left">TODO</td>
-      <td align="left">TODO</td>
+      <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Mandatory Burns</td>
       <td align="left">TODO</td>
-      <td align="left">TODO</td>
+      <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Regular Burns</td>
       <td align="left">TODO</td>
-      <td align="left">TODO</td>
+      <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Take Photo</td>
       <td align="left">TODO</td>
-      <td align="left">TODO</td>
+      <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
@@ -315,11 +326,29 @@ For example, if the orbit period is 100 minutes and the ACS mode max time is 5 m
 ![mission_modes-Page-3 drawio](https://user-images.githubusercontent.com/23509343/167176168-6bcbc75f-5628-488d-8ce1-911efd4cbce4.png)
 
 ## Outstanding Questions
+* IMU OFF = not sampling
 * Should alive signal allow for multiple RockBLOCK hard faults?
+    * Allow for 3 hard faults
 * Should IMU be on during boot?
-* How does the IMU determine the CubeSat is stable during Detumble & Spin? Could ACS still be on but just in a different mode like pointing?
+    * IMU off
+* How does the IMU determine the CubeSat is stable during Detumble & Spin? 
+    * Good : gyro z > 1 rad/s && gyro x and gyro y are below 0.2 rad/s
+    * So Bad : x gyro or y gyro are greater than 0.7 rad/s
 * What are all of the downlink period/timeouts?
+    * detumble & spin timeout after 30 minutes
 * How do timeouts for phases work?
+    * if armed times out go back to deployment mode
 * If IMU is in invalid state in detumble and spin do we just keep attempting reinitialization until the phase times out? How does that work with the power budget
+    * retry imu initialization 5 times and then exit
+    * times out
+    * gyro values discussed
 * Should we always ignore the photoresistor?
+    * button OR photoresistor- neither has precedence
 * If temperature sensor readings are invalid and current sensor readings are invalid should we really proceed straight from in sun? 
+    * we would know in armed if they were invalid so we know that we are overriding them
+
+* transition from pointing to simple
+   * x gyro or y gyro are greater than 0.2 rad/s
+
+* no timeout for deployment phase
+* stay in armed for 48 hours
