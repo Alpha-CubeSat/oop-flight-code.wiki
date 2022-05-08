@@ -4,6 +4,8 @@ The ground station is a collection of APIs, interfaces, and team-written process
 
 <img width="1304" alt="Screen Shot 2022-05-08 at 4 14 37 PM" src="https://user-images.githubusercontent.com/59478413/167318448-7047fb1b-9a27-45ba-a78a-68d5b92d1052.png">
 
+Orginal creator of diagram: Maxwell Anderson
+
 ## Front-end description 
 
 ### Control UI
