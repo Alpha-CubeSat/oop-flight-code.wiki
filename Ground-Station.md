@@ -80,7 +80,7 @@ The Normal report downlinks a variety of satellite-specific general data.
 
 ### IMU Downlink Report
 
-The IMU downlink report downlink a series of x, y, and z gyro values. These values help determine what the movement of the CubeSat is looking like in space and are a vital part of determining if the CubeSat is stable.
+The IMU downlink report downlink a series of x, y, and z gyro values. These values help determine what the movement of the CubeSat is looking like in space and are a vital part of determining if the CubeSat is stable. There are 22 cycles of x, y, z, gyro values. 
 
 *Format for downlinked data.*
 
@@ -103,6 +103,15 @@ The IMU downlink report downlink a series of x, y, and z gyro values. These valu
 ### Camera Report
 
 The Camera report downlinks image fragments. The Ground station then assembles these image fragments and creates a full image.
+
+*Format for downlinked data.*
+
+| Index              | Data                    | 
+| ------------------ | ----------------------- | 
+| 0                  | 42 (flag in decimal).   |
+| 1                  | Image Serial Number     |
+| 2-5                | Fragment Number         |
+| 6-report.size()-1. | Fragment Content        |
 
 ## Report Processing Framework 
 
