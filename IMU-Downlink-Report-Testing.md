@@ -62,10 +62,11 @@ For both testing, you may only want to print the message that is related to your
 1. You can add as many flag names as you want. In this way the terminal will show the print statements under multiple flags. 
 
 
-The below example shows the scenario that I’m under the `env:simulator`, and I want to print my statements under both the flags `VERBOSE_IMUD` and `SIMULATOR`. The second screenshot shows how I set flags for my print statements inside the code for flag `VERBOSE`.  
+The below example shows the scenario that I’m under the `env:simulator`, and I want to print my statements under both the flags `VERBOSE_IMUD` and `SIMULATOR`.  
 
    <img width="348" alt="Screen Shot 2022-05-07 at 8 03 12 PM" src="https://user-images.githubusercontent.com/70693130/167276719-f1b37b86-3ebb-4861-8b7e-07384f4d075e.png">
 
+This screenshot shows how I set flags for my print statements inside the code for flag `VERBOSE`. 
    <img width="570" alt="Screen Shot 2022-05-07 at 7 51 51 PM" src="https://user-images.githubusercontent.com/70693130/167276721-fc913ae2-c302-425e-ba4a-c83a8547aef7.png">
 
 
