@@ -46,6 +46,7 @@ To set the flags right in your code:
 >     #ifdef FLAG_NAME <br>
 >     Serial.println(“whatever you want to print out”); <br>
 >     #endif
+1. This is because:
    * println = print + \n
    * You can add as many print statements as you want between the #ifdef FLAG_NAME and #endif
    * The FLAG_NAME is what you want to indicate in the build_flags section of the platformio.ini file
