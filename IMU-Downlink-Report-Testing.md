@@ -2,7 +2,7 @@
 1. Make sure you are ESD-safe
 1. Connect your computer to the FlatSat with a cable 
 1. Turn on the power for teensy
-1. Make sure the environment is in the `env:simulator`:<br>
+1. Make sure the environment is in the `env:simulator`:
    <img width="649" alt="Screen Shot 2022-05-07 at 8 36 18 PM" src="https://user-images.githubusercontent.com/70693130/167276793-9d5c9ba8-41eb-4fe6-8c0a-d26a15499a82.png">
 
 1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your VSCode:
