@@ -128,7 +128,9 @@ The current testing file in the CubeSat back end is called `test2.clj`. There ar
 3. Run following command `lein repl`
 4. A line should pop up with the following text `cubesat-clj.test2=>`. Type in (-main) next to the ">" character and press enter to run the tests. 
 
-The backend has logging implemented so it will print out the names of the functions (detailed flowchart above) as they are executed. The output data should appear in the "discover" section of Elastic Search.
+The backend has logging implemented so it will print out the names of the functions (detailed flowchart above) as they are executed. The output data should appear in the "discover" section of Elastic Search. An example output with Ground Station logging is shown below: 
+
+<img width="1418" alt="Screen Shot 2022-05-08 at 2 47 27 PM" src="https://user-images.githubusercontent.com/59478413/167316050-6e32f5d4-92c6-4178-8b50-aff04608e677.png">
 
 ## Getting Started with the Ground Station 
 
