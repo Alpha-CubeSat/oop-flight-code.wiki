@@ -23,6 +23,12 @@ This part of the back-end unit has been developed by Alpha Software team members
 
 Elasticsearch is the database used to store report data that has been downlinked from the CubeSat. It connects to the Kibana dashboard leading to seamless updates whenever a new time range is selected.
 
+## Report Processing Framework 
+
+Below is a diagram showing how reports are processed in the ground station backend. 
+
+![Report Proceesing png](https://user-images.githubusercontent.com/59478413/167314070-19053c0b-dfda-453d-bbf1-6ec10d23d6b6.png)
+
 ## Report Formats
 There are 3 main types of reports that the Ground Web Services part of the ground station currently processes. 
 * Normal Report 
@@ -112,12 +118,6 @@ The Camera report downlinks image fragments. The Ground station then assembles t
 | 1                  | Image Serial Number     |
 | 2-5                | Fragment Number         |
 | 6-report.size()-1. | Fragment Content        |
-
-## Report Processing Framework 
-
-Below is a diagram showing how reports are processed in the ground station backend. 
-
-![Report Proceesing png](https://user-images.githubusercontent.com/59478413/167314070-19053c0b-dfda-453d-bbf1-6ec10d23d6b6.png)
 
 ## How to run the Test Suite
 
