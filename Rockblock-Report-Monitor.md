@@ -1,3 +1,12 @@
 ## Introduction
 
-The Rockblock Report Monitor is responsible for switching between the three types of Rockblock downlink report types: ```normal_report```, ```camera_report```, and ```imu_report```. 
+The Rockblock Report Monitor is responsible for switching between the three types of Rockblock downlink report types: ```normal_report```, ```camera_report```, and ```imu_report```. The definition and implementation for the Rockblock Report Monitor lives in ```RockblockReportMonitor.cpp``` and ```RockblockReportMonitor.hpp```. 
+
+## Documentation
+
+```void schedule_report()``` 
+- Switches the current report type based on current state of ```sfr::imu::imu_dlink_report_ready```, the current time, ```sfr::rockblock::last_downlink```, and ```sfr::camera::report_ready == true```.
+- The IMU report types highest precedence, followed by normal report, and then the camera report.
+
+```void execute()``` 
+- Executes the scheduling report logic and updates the report type. 
