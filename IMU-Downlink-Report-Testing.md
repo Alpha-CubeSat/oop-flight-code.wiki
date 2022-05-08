@@ -8,7 +8,7 @@
 1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your vscode:
    <img width="295" alt="Screen Shot 2022-05-07 at 7 25 35 PM" src="https://user-images.githubusercontent.com/70693130/167276749-4b8af9d6-e457-46fb-8afe-02550fe31dbc.png">
    * If you didn’t ever see a message which asks you to press reset button, but instead saw a message in your terminal like: <br>
-     `Programming -----------------------------------------------------------` <br>
+     **Programming -----------------------------------------------------------** <br>
      Then you have uploaded successfully.
    * Otherwise, **Control + C** (either on Windows or on MacOS) to stop uploading and continue unscrew the flight screw to make sure you have turned on the CubeSat
 1. Click on the **PlatformIO: Serial Monitor** icon to start monitor/testing:<br>
@@ -27,7 +27,7 @@
 1. Make sure the environment is in env:teensy35.
 1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your vscode (just like what you did for the test on flatsat)
    * If you didn’t ever see a message which asks you to press reset button, but instead saw a message in your terminal like: <br>
-     `Programming -----------------------------------------------------------` <br>
+     **Programming -----------------------------------------------------------** <br>
      Then you have uploaded successfully.
    * Otherwise, **Control + C** (either on Windows or on MacOS) to stop uploading and continue unscrew the flight screw to make sure you have turned on the CubeSat
 1. Put the CubeSat on the ESD-safe bag (a transparent backpack) and zip up
