@@ -4,18 +4,18 @@ The ground station is a collection of APIs, interfaces, and team-written process
 
 ## Front-end description 
 
-# Control UI
+### Control UI
 The Control UI is a tool developed by the Alpha Software team members (current and former). It allows for uplinking commands to the CubeSat and changing values. A screenshot of this interface is shown below.
 
-# Kibana
+### Kibana
 The front end of the ground station has two main components. One is the Kibana dashboard which shows downlinked data from the Cubesat. This includes data such as plots of gyroscope values, the current mission mode, and battery voltage among other characteristics. The Kibana UI also allows for viewing raw data for reports in a JSON format. A screenshot of the current interface is shown below.
 
 ## Backend-description 
 
-# Ground Web Services
+### Ground Web Services
 This part of the back-end unit has been developed by Alpha Software team members. It connects with the RockBlock API as well as Elasticsearch. The ground station code processes report as they are downlinked and first appear in the RockBlock portal. From there, once the stream of bits has been transformed into a more user-friendly format -- the code is pushed to the ElasticSearch database.
 
-# Elasticsearch 
+### Elasticsearch 
 
 Elasticsearch is the database used to store report data that has been downlinked from the CubeSat. It connects to the Kibana dashboard leading to seamless updates whenever a new time range is selected.
 
