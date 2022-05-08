@@ -50,7 +50,7 @@ For both testing, you may only want to print the message that is related to your
    >     #ifdef FLAG_NAME 
    >     Serial.println(“whatever you want to print out”); 
    >     #endif
-1. This is because:
+1.  Reminder:
    * println = print + \n
    * You can add as many print statements as you want between the `#ifdef FLAG_NAME` and `#endif`
    * The `FLAG_NAME` is what you want to indicate in the build_flags section of the `platformio.ini` file
