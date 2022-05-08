@@ -1,4 +1,4 @@
-### Rockblock Simulator Testing on flatsat
+## Rockblock Simulator Testing on flatsat
 1. Make sure you are ESD-safe
 1. Connect your computer to the flatsat with a cable 
 1. Turn on the power for teensy
@@ -17,7 +17,7 @@
 
 
 
-### Testing on EDU
+## Testing on EDU
 
 1. Make sure you are ESD-safe
 1. Turn on the CubeSat: 
@@ -40,11 +40,11 @@
 1. Click on the `PlatformIO: Serial Monitor` icon to start monitor/testing
 
 
-### Addition: 
+## Addition: 
 
 For both testing, you may only want to print the message that is related to your own testing. What you need to do is to set a flag in the build_flags section of the `platformio.ini` file and format your print statements in the right way. In this way, the terminal will only show the prints within your flags, making your code more maintainable.  
 
-To set the flags right in your code: 
+### To set the flags right in your code: 
 1. Go to the file that you want to add print statements
 1. Add: 
    >     #ifdef FLAG_NAME <br>
@@ -55,7 +55,7 @@ To set the flags right in your code:
    * You can add as many print statements as you want between the `#ifdef FLAG_NAME` and `#endif`
    * The `FLAG_NAME` is what you want to indicate in the build_flags section of the `platformio.ini` file
 
-To manage the flags in the `platformio.ini`:
+### To manage the flags in the `platformio.ini`:
 1. Go to `platformio.ini`
 1. Go to your intended env section 
 1. After the build_flags, add `-D FLAG_NAME`
