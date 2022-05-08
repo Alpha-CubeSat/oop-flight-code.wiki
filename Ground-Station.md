@@ -7,6 +7,8 @@ The ground station is a collection of APIs, interfaces, and team-written process
 ### Control UI
 The Control UI is a tool developed by the Alpha Software team members (current and former). It allows for uplinking commands to the CubeSat and changing values. A screenshot of this interface is shown below.
 
+<img width="1792" alt="image" src="https://user-images.githubusercontent.com/59478413/167315242-6a7d0ac8-0681-4654-8423-7aeb5f392a5f.png">
+
 ### Kibana
 The front end of the ground station has two main components. One is the Kibana dashboard which shows downlinked data from the Cubesat. This includes data such as plots of gyroscope values, the current mission mode, and battery voltage among other characteristics. The Kibana UI also allows for viewing raw data for reports in a JSON format. A screenshot of the current interface is shown below.
 
