@@ -2,6 +2,8 @@
 
 The ground station is a collection of APIs, interfaces, and team-written processing code that serves as a bridge between iridium packets sent to/from the Alpha CubeSat and the front-end/back-end interfaces that make the bytes of data user-centric and understandable. The diagram below details different parts of the ground station and how they interact with each other.
 
+<img width="1304" alt="Screen Shot 2022-05-08 at 4 14 37 PM" src="https://user-images.githubusercontent.com/59478413/167318448-7047fb1b-9a27-45ba-a78a-68d5b92d1052.png">
+
 ## Front-end description 
 
 ### Control UI
