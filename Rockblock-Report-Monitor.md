@@ -1,6 +1,6 @@
 ## Introduction
 
-The Rockblock Report Monitor is responsible for switching between the three types of Rockblock downlink report types: ```normal_report```, ```camera_report```, and ```imu_report```. The definition and implementation for the Rockblock Report Monitor lives in ```RockblockReportMonitor.cpp``` and ```RockblockReportMonitor.hpp```. 
+The Rockblock Report Monitor is responsible for switching between the three types of Rockblock downlink report types: ```normal_report```, ```camera_report```, and ```imu_report```. The definition and implementation for the Rockblock Report Monitor lives in ```RockblockReportMonitor.cpp``` and ```RockblockReportMonitor.hpp```. The ```execute()``` method is called every main control loop cycle.  
 
 ## Documentation
 
