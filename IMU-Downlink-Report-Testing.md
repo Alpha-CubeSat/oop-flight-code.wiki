@@ -51,7 +51,19 @@ To set the flags right in your code:
    * You can add as many print statements as you want between the #ifdef FLAG_NAME and #endif
    * The FLAG_NAME is what you want to indicate in the build_flags section of the platformio.ini file
 
+To manage the flags in the `platformio.ini`:
+1. Go to `platformio.ini`
+1. Go to your intended env section 
+1. After the build_flags, add `-D FLAG_NAME`
+1. You can add as many flag names as you want. In this way the terminal will show the print statements under multiple flags. 
 
+
+The below example shows the scenario that I’m under the `env:simulator`, and I want to print my statements under both the flags `VERBOSE_IMUD` and `SIMULATOR`. The second screenshot shows how I set flags for my print statements inside the code for flag `VERBOSE`.  
+
+
+<img width="348" alt="Screen Shot 2022-05-07 at 8 03 12 PM" src="https://user-images.githubusercontent.com/70693130/167276719-f1b37b86-3ebb-4861-8b7e-07384f4d075e.png">
+
+<img width="570" alt="Screen Shot 2022-05-07 at 7 51 51 PM" src="https://user-images.githubusercontent.com/70693130/167276721-fc913ae2-c302-425e-ba4a-c83a8547aef7.png">
 
 
 
