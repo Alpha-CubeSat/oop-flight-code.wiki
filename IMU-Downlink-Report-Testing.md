@@ -1,11 +1,11 @@
-## Rockblock Simulator Testing on flatsat
+## Rockblock Simulator Testing on FlatSat
 1. Make sure you are ESD-safe
-1. Connect your computer to the flatsat with a cable 
+1. Connect your computer to the FlatSat with a cable 
 1. Turn on the power for teensy
 1. Make sure the environment is in the `env:simulator`:<br>
    <img width="649" alt="Screen Shot 2022-05-07 at 8 36 18 PM" src="https://user-images.githubusercontent.com/70693130/167276793-9d5c9ba8-41eb-4fe6-8c0a-d26a15499a82.png">
 
-1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your vscode:
+1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your VSCode:
    <img width="295" alt="Screen Shot 2022-05-07 at 7 25 35 PM" src="https://user-images.githubusercontent.com/70693130/167276749-4b8af9d6-e457-46fb-8afe-02550fe31dbc.png">
    * If you didn’t ever see a message which asks you to press reset button, but instead saw a message in your terminal like: <br>
      **Programming -----------------------------------------------------------** <br>
@@ -25,13 +25,13 @@
    * Continue unscrew until you see the tiny orange flash near the bottom (you need to look through the gap parallel to the top of the bottom)
 1. Connect CubeSat with your computer using a cable. 
 1. Make sure the environment is in env:teensy35.
-1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your vscode (just like what you did for the test on flatsat)
+1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your vscode (just like what you did for the test on FlatSat)
    * If you didn’t ever see a message which asks you to press reset button, but instead saw a message in your terminal like: <br>
      **Programming -----------------------------------------------------------** <br>
      Then you have uploaded successfully.
    * Otherwise, **Control + C** (either on Windows or on MacOS) to stop uploading and continue unscrew the flight screw to make sure you have turned on the CubeSat
 1. Put the CubeSat on the ESD-safe bag (a transparent backpack) and zip up
-1. Bring both the computer and the cubesat to the 6th floor of Rhodes Hall
+1. Bring both the computer and the CubeSat to the 6th floor of Rhodes Hall
    * This is because we have a better signal on the higher floors. 
    * With your back to the elevator, you need to turn left until you see a gray door.
    * Open the door and enter and you will see a large glass stairwell.
