@@ -10,6 +10,8 @@ The Control UI is a tool developed by the Alpha Software team members (current a
 ### Kibana
 The front end of the ground station has two main components. One is the Kibana dashboard which shows downlinked data from the Cubesat. This includes data such as plots of gyroscope values, the current mission mode, and battery voltage among other characteristics. The Kibana UI also allows for viewing raw data for reports in a JSON format. A screenshot of the current interface is shown below.
 
+<img width="1754" alt="Screen Shot 2022-05-08 at 4 38 14 PM" src="https://user-images.githubusercontent.com/59478413/167314993-0ad3047c-541f-4371-b61a-91f61358082d.png">
+
 ## Backend-description 
 
 ### Ground Web Services
