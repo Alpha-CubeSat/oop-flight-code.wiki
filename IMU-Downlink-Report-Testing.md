@@ -9,6 +9,7 @@
      Then you have uploaded successfully.
    * Otherwise, Control + C (either on Windows or on MacOS) to stop uploading and continue unscrew the flight screw to make sure you have turned on the CubeSat
 1. Click on the PlatformIO: Serial Monitor icon to start monitor/testing:
+   <img width="180" alt="Screen Shot 2022-05-07 at 7 26 08 PM" src="https://user-images.githubusercontent.com/70693130/167276731-0aeecade-248f-4d4d-b12e-57deada7b15d.png">
 
 
 
@@ -60,10 +61,9 @@ To manage the flags in the `platformio.ini`:
 
 The below example shows the scenario that I’m under the `env:simulator`, and I want to print my statements under both the flags `VERBOSE_IMUD` and `SIMULATOR`. The second screenshot shows how I set flags for my print statements inside the code for flag `VERBOSE`.  
 
+   <img width="348" alt="Screen Shot 2022-05-07 at 8 03 12 PM" src="https://user-images.githubusercontent.com/70693130/167276719-f1b37b86-3ebb-4861-8b7e-07384f4d075e.png">
 
-<img width="348" alt="Screen Shot 2022-05-07 at 8 03 12 PM" src="https://user-images.githubusercontent.com/70693130/167276719-f1b37b86-3ebb-4861-8b7e-07384f4d075e.png">
-
-<img width="570" alt="Screen Shot 2022-05-07 at 7 51 51 PM" src="https://user-images.githubusercontent.com/70693130/167276721-fc913ae2-c302-425e-ba4a-c83a8547aef7.png">
+   <img width="570" alt="Screen Shot 2022-05-07 at 7 51 51 PM" src="https://user-images.githubusercontent.com/70693130/167276721-fc913ae2-c302-425e-ba4a-c83a8547aef7.png">
 
 
 
