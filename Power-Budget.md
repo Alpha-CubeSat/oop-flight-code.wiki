@@ -1,3 +1,5 @@
+##RockBLOCK
+
 There are 3 different possibilities when the RockBLOCK downlink period has been reached. 
 
 In the first case, the RockBLOCK gets a high enough signal to attempt to downlink. However, the downlink fails for some reason. This is considered a "hard fault". [This branch](https://github.com/Alpha-CubeSat/oop-flight-code/tree/rockblock_hard_fault) includes a test script that puts the RockBLOCK in sleep mode, attempts a downlink ignoring signal strength, and then puts the RockBLOCK back in sleep mode. This is the worst case scenario in terms of power budget. A hard fault resets the downlink period.
