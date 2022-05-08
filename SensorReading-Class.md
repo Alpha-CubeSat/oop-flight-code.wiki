@@ -10,3 +10,5 @@ The SensorReading class is the team's current solution to handling sensor data a
 > * `is_valid()`: return `true` if the reading is valid and `false` othersise
 > * `set_valid()`: set the `fault_status` field to 0 to indicate valid reading; will also toggle the corresponding bit in `faults::fault_1/fault_2/fault_3`
 > * `set_invalid()`: set the `fault_status` field to 1 to indicate invalid reading; will also toggle the corresponding bit in `faults::fault_1/fault_2/fault_3`
+
+The SensorReading objects are initialized in the sfr and modified by the monitors to keep track of different sensor readings on the satellite
