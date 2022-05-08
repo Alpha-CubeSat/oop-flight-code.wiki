@@ -29,6 +29,18 @@ There are 3 main types of reports that the Ground Web Services part of the groun
 * IMU Downlink Report
 * Camera Report
 
+### Normal Report
+
+The Normal report downlinks a variety of satellite-specific general data.
+
+### IMU Downlink Report
+
+The IMU downlink report downlink a series of x, y, and z gyro values. These values help determine what the movement of the CubeSat is looking like in space and are a vital part of determining if the CubeSat is stable.
+
+### Camera Report
+
+The Camera report downlinks image fragments. The Ground station then assembles these image fragments and creates a full image.
+
 ## Report Processing Framework 
 
 Below is a diagram showing how reports are processed in the ground station backend. 
