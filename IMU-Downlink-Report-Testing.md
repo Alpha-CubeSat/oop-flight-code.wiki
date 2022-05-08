@@ -43,9 +43,9 @@ For both testing, you may only want to print the message that is related to your
 To set the flags right in your code: 
 1. Go to the file that you want to add print statements
 1. Add: 
->     #ifdef FLAG_NAME <br>
->     Serial.println(“whatever you want to print out”); <br>
->     #endif
+   >     #ifdef FLAG_NAME <br>
+   >     Serial.println(“whatever you want to print out”); <br>
+   >     #endif
 1. This is because:
    * println = print + \n
    * You can add as many print statements as you want between the #ifdef FLAG_NAME and #endif
