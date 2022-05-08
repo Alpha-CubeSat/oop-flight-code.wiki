@@ -6,7 +6,7 @@ The Rockblock Report Monitor is responsible for switching between the three type
 
 ```void schedule_report()``` 
 - Switches the current report type based on current state of ```sfr::imu::imu_dlink_report_ready```, the current time, ```sfr::rockblock::last_downlink```, and ```sfr::camera::report_ready == true```.
-- The IMU report types highest precedence, followed by normal report, and then the camera report.
+- The IMU report has the highest precedence, followed by the normal report, and the camera report.
 
 ```void execute()``` 
 - Executes the scheduling report logic and updates the report type. 
