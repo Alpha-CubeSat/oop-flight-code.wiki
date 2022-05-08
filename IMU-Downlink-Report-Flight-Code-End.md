@@ -2,7 +2,7 @@
 A whole IMU report consists of multiple IMU fragments(number varies). We need multiple downlinks to downlink each IMU report fragment (70 Bytes each with every byte represented in Hex). The IMU report fragments will be downlinked after we successfully downlinked the gyro data(gyro-x, gyro-y, gyro-z) to the [IMU Downlink buffer(imu_dlink buffer)](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/IMU-Downlink). We downlink one fragment every command cycle and stop downlinking until the buffer(`imu_dlink` buffer) that we popped data from becomes empty. We didn’t expect the number of fragments to exceed the maximum capacity we set for it given we won’t downlink too much data, but we’ve taken care of this situation. 
 
 ### IMU Downlink Report Fragment Structure 
-Priority: 1(for details please refer to [Rockblock Report Monitor](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/Rockblock-Report-Monitor)) <br>
+Priority: 1 (for details please refer to [Rockblock Report Monitor](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/Rockblock-Report-Monitor)) <br>
 Sent: 70 Bytes (140 digits) <br>
 Report ID: 18 (in Hex, 1 Byte) <br>
 Fragment Number: starting from 00 (in Hex, 1 Byte) <br>
