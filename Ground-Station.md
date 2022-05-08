@@ -119,7 +119,16 @@ Below is a diagram showing how reports are processed in the ground station backe
 
 ![Report Proceesing png](https://user-images.githubusercontent.com/59478413/167314070-19053c0b-dfda-453d-bbf1-6ec10d23d6b6.png)
 
-## Description of Key Files
+## How to run the Test Suite
+
+The current testing file in the CubeSat back end is called `test2.clj`. There are examples of "sample reports" written in the file. To run the file complete the following tasks
+
+1. Make sure you are connected to the Digital Ocean Droplet with the correct credentials.
+2. Cd into the following directory `Alpha-Cubesat-Ground-Station/cubesat-backend/src/cubesat_clj`
+3. Run following command `lein repl`
+4. A line should pop up with the following text `cubesat-clj.test2=>`. Type in (-main) next to the ">" character and press enter to run the tests. 
+
+The backend has logging implemented so it will print out the names of the functions (detailed flowchart above) as they are executed. The output data should appear in the "discover" section of Elastic Search.
 
 ## Getting Started with the Ground Station 
 
