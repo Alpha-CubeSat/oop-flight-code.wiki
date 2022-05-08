@@ -1,13 +1,33 @@
 ## Introduction 
 
+The ground station is a collection of APIs, interfaces, and team-written processing code that serves as a bridge between iridium packets sent to/from the Alpha CubeSat and the front-end/back-end interfaces that make the bytes of data user-centric and understandable. The diagram below details different parts of the ground station and how they interact with each other.
+
 ## Front-end description 
+
+# Control UI
+The Control UI is a tool developed by the Alpha Software team members (current and former). It allows for uplinking commands to the CubeSat and changing values. A screenshot of this interface is shown below.
+
+# Kibana
+The front end of the ground station has two main components. One is the Kibana dashboard which shows downlinked data from the Cubesat. This includes data such as plots of gyroscope values, the current mission mode, and battery voltage among other characteristics. The Kibana UI also allows for viewing raw data for reports in a JSON format. A screenshot of the current interface is shown below.
 
 ## Backend-description 
 
+# Ground Web Services
+This part of the back-end unit has been developed by Alpha Software team members. It connects with the RockBlock API as well as Elasticsearch. The ground station code processes report as they are downlinked and first appear in the RockBlock portal. From there, once the stream of bits has been transformed into a more user-friendly format -- the code is pushed to the ElasticSearch database.
+
+# Elasticsearch 
+
+Elasticsearch is the database used to store report data that has been downlinked from the CubeSat. It connects to the Kibana dashboard leading to seamless updates whenever a new time range is selected.
+
 ## Report Formats
-(Same as the readme)
+There are 3 main types of reports that the Ground Web Services part of the ground station currently processes. 
+* Normal Report 
+* IMU Downlink Report
+* Camera Report
 
 ## Report Processing Framework 
+
+Below is a diagram showing how reports are processed in the ground station backend. 
 
 ![Report Proceesing png](https://user-images.githubusercontent.com/59478413/167314070-19053c0b-dfda-453d-bbf1-6ec10d23d6b6.png)
 
