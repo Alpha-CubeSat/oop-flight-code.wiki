@@ -323,10 +323,9 @@ For example, if the orbit period is 100 minutes and the ACS mode max time is 5 m
 
 **Fix diagram to show transitions between each version of each mode rather than default mode**
 
-![mission_modes-Page-3 drawio](https://user-images.githubusercontent.com/23509343/167176168-6bcbc75f-5628-488d-8ce1-911efd4cbce4.png)
+![mission_modes-Page-2 drawio](https://user-images.githubusercontent.com/23509343/167739679-9fee0c5d-9691-47b9-878e-07fa240c50b7.png)
 
 ## Outstanding Questions
-* IMU OFF = not sampling
 * Should alive signal allow for multiple RockBLOCK hard faults?
     * Allow for 3 hard faults
 * Should IMU be on during boot?
