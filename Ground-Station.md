@@ -145,23 +145,23 @@ Every time the ground station code is changed and pushed to GitHub, the droplet 
 3. `git pull` You will be prompted to enter your GitHub credentials. In the password section, if you get Authentication errors use a Personal Access Token instead of your GitHub password. 
 
 Now we want to stop running the previous jar files that may have been running. <br> 
-5. `ps -ef | grep java`
-6. `sudo kill -9 <pid for frontend>`
-7. `sudo kill -9 <pid for backend>`
+5. `ps -ef | grep java`<br> 
+6. `sudo kill -9 <pid for frontend>`<br> 
+7. `sudo kill -9 <pid for backend>` <br> 
 
-Now we compile the new backend code
-8. `cd ~/Alpha-Cubesat-Ground-Station/cubesat-backend`
-9. `lein do clean, ring uberjar` (this may take a while)
-10. `cp config.edn ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target`
-11. `cp users-example.edn ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target`
+Now we compile the new backend code <br> 
+8. `cd ~/Alpha-Cubesat-Ground-Station/cubesat-backend` <br> 
+9. `lein do clean, ring uberjar` (this may take a while) <br> 
+10. `cp config.edn ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target` <br> 
+11. `cp users-example.edn ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target` <br> 
 
-Now we compile the new frontend code
-12. `cd ~/Alpha-Cubesat-Ground-Station/control-frontend`
-13. `lein prod`
+Now we compile the new frontend code <br> 
+12. `cd ~/Alpha-Cubesat-Ground-Station/control-frontend` <br> 
+13. `lein prod` <br> 
 
-Finally, we want to make sure Kibana and Elasticsearch services are running. 
-14. Check Kibana with `service kibana status` and restart if needed with `service restart kibana`
-15. Check Elasticsearch with `service elasticsearch status` and restart if needed with `service restart elasticsearch`
+Finally, we want to make sure Kibana and Elasticsearch services are running. <br> 
+14. Check Kibana with `service kibana status` and restart if needed with `service restart kibana` <br> 
+15. Check Elasticsearch with `service elasticsearch status` and restart if needed with `service restart elasticsearch` <br> 
 
 ## How to run the Test Suite
 
