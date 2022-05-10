@@ -126,13 +126,13 @@ The ground station code is run on a DigitalOcean server. To run the ground stati
 3. When prompted, enter the password
 4. Complete steps 1 through 3 in two separate terminals
 
-In terminal #1 complete the following to run the backend
-5. `cd ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target`
-6. `java -jar cubesat.jar`
+In terminal #1 complete the following to run the backend <br>
+5. `cd ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target` <br>
+6. `java -jar cubesat.jar` <br>
 
-In terminal #2 complete the following to run the frontend
-7. `cd ~/Alpha-Cubesat-Ground-Station/control-frontend/target`
-8. `java -jar cubesat-control.jar`
+In terminal #2 complete the following to run the frontend <br>
+7. `cd ~/Alpha-Cubesat-Ground-Station/control-frontend/target` <br>
+8. `java -jar cubesat-control.jar` <br>
 
 Once the .jar files are running type in the urls for the Kibana UI and Control UI in the browser to access them.
 
