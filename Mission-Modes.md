@@ -300,21 +300,21 @@ For example, if the orbit period is 100 minutes and the ACS mode max time is 5 m
       <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Off</td>
-      <td align="left">Off</td>
+      <td align="left">On</td>
     </tr>
     <tr>
       <td>Regular Burns</td>
       <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Off</td>
-      <td align="left">Off</td>
+      <td align="left">On</td>
     </tr>
     <tr>
       <td>Take Photo</td>
       <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Off</td>
-      <td align="left">Off</td>
+      <td align="left">On</td>
     </tr>
   </tbody>
 </table>
