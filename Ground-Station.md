@@ -117,6 +117,28 @@ The Camera report downlinks image fragments. The Ground station then assembles t
 | 2-5                | Fragment Number         |
 | 6-report.size()-1. | Fragment Content        |
 
+## Running the Ground Station 
+*Steps below are adapted from the original documentation by Eric Zhang*
+The ground station code is run on a DigitalOcean server. To run the ground station back end code follow the following steps. 
+
+1. Make sure the ground station repository is cloned on your device
+2. Run the following command to access the DigitalOcean droplet: `ssh: root@xx-xxxx-xxxx`
+3. When prompted, enter the password
+4. Complete steps 1 through 3 in two separate terminals
+
+In terminal #1 complete the following to run the backend
+5. `cd ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target`
+6. `java -jar cubesat.jar`
+
+In terminal #2 complete the following to run the frontend
+7. `cd ~/Alpha-Cubesat-Ground-Station/control-frontend/target`
+8. `java -jar cubesat-control.jar`
+
+Once the .jar files are running type in the urls for the Kibana UI and Control UI in the browser to access them.
+
+## How to Update the DigitalOcean Droplet
+Every time the ground station code is changed and pushed to GitHub, 
+
 ## How to run the Test Suite
 
 The current testing file in the CubeSat back end is called `test2.clj`. There are examples of "sample reports" written in the file. To run the file complete the following tasks
