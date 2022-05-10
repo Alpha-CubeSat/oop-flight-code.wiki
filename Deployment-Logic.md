@@ -11,4 +11,5 @@ If a valid deployment reading is not detected by the end of both mandatory and r
 ## **Diagram of camera activation logic**
 
 
-![camera activation drawio](https://user-images.githubusercontent.com/46331701/167504363-dca1cae3-35f2-47f3-8359-271f7f8d2ed9.png)
+![camera activation drawio (1)](https://user-images.githubusercontent.com/46331701/167702531-3a5ce534-dda1-4f57-a0bb-0d76aa260eee.png)
+
