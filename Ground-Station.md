@@ -118,7 +118,7 @@ The Camera report downlinks image fragments. The Ground station then assembles t
 | 6-report.size()-1. | Fragment Content        |
 
 ## Running the Ground Station 
-*Steps below are adapted from the original documentation by Eric Zhang*
+*Steps below are adapted from the original documentation by Eric Zhang* <br>
 The ground station code is run on a DigitalOcean server. To run the ground station back end code follow the following steps. 
 
 1. Make sure the ground station repository is cloned on your device
