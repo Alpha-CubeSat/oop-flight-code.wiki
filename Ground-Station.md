@@ -137,7 +137,31 @@ In terminal #2 complete the following to run the frontend <br>
 Once the .jar files are running type in the urls for the Kibana UI and Control UI in the browser to access them.
 
 ## How to Update the DigitalOcean Droplet
-Every time the ground station code is changed and pushed to GitHub, 
+Every time the ground station code is changed and pushed to GitHub, the droplet must be updated to run code with the new changes. The process of updating the code in the droplet and creating new jar files is outlined below. <br>
+*Adapted from the original documentation written by Eric Zhang* <br> 
+
+1. Push updated code to the private Gound Station GitHub repository
+2. `cd ~/Alpha-Cubesat-Ground-Station`
+3. `git pull` You will be prompted to enter your GitHub credentials. In the password section, if you get Authentication errors use a Personal Access Token instead of your GitHub password. 
+
+Now we want to stop running the previous jar files that may have been running. <br> 
+5. `ps -ef | grep java`
+6. `sudo kill -9 <pid for frontend>`
+7. `sudo kill -9 <pid for backend>`
+
+Now we compile the new backend code
+8. `cd ~/Alpha-Cubesat-Ground-Station/cubesat-backend`
+9. `lein do clean, ring uberjar` (this may take a while)
+10. `cp config.edn ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target`
+11. `cp users-example.edn ~/Alpha-Cubesat-Ground-Station/cubesat-backend/target`
+
+Now we compile the new frontend code
+12. `cd ~/Alpha-Cubesat-Ground-Station/control-frontend`
+13. `lein prod`
+
+Finally, we want to make sure Kibana and Elasticsearch services are running. 
+14. Check Kibana with `service kibana status` and restart if needed with `service restart kibana`
+15. Check Elasticsearch with `service elasticsearch status` and restart if needed with `service restart elasticsearch`
 
 ## How to run the Test Suite
 
