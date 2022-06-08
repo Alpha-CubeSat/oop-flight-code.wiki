@@ -10,3 +10,7 @@ The Rockblock Report Monitor is responsible for switching between the three type
 
 ```void execute()``` 
 - Executes the scheduling report logic and updates the report type. 
+
+## New version to be implemented as of 6/7/2022
+* Low power modes only allow normal reports
+* All other modes alternate between the 3 kinds of reports (no priority). 
