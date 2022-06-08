@@ -13,4 +13,6 @@ The Rockblock Report Monitor is responsible for switching between the three type
 
 ## New version to be implemented as of 6/7/2022
 * Low power modes only allow normal reports
-* All other modes alternate between the 3 kinds of reports (no priority). 
+* All other modes alternate between the 3 kinds of reports (no priority)
+    * Camera reports and IMU reports should only be downlinked if they are "ready". If one report is "ready" but another is not, the one that is "ready" should be downlinked
+    * For example, if neither the imu report nor the camera reports are "ready" the normal report should be downlinked without waiting for them to be "ready"
