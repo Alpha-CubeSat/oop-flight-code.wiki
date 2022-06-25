@@ -1,4 +1,4 @@
-*Instructions:*
+# Instructions
 
 - Pull oop-flight-code repo for latest changes
 - Select simulator environment for PlatformIO
@@ -9,7 +9,6 @@
   b. Use insert function to pre-define uplink commands
     * insert takes a 20 character command string (0 to 9, A to F)
     * Ex: insert("01000100000000000000");
-    * See [Alpha Flight Software Requirements](https://docs.google.com/document/d/1ptnDQ-gUUakvWOwFNcF0xmj797aZi6SnsOH3ve5d3y4/edit) for valid commands
 
   c. Deploy code
 
@@ -30,7 +29,7 @@
     * Ex: 01000100000000000000 *Enter*
     * If you do not see “SIM INSERT: <command>”, make sure your serial monitor is configured for Windows line endings (CRLF = \r\n)
 
-Method of Completion:
+# Method of Completion
 - Class does not inherit TimedControlTask
   * Could be done...would require more time to convert and need to look into how this would change the object definition (see sfr ifdef)
 
@@ -45,7 +44,7 @@ Method of Completion:
     * See Commands and Responses section
 
 
-Tasks:
+# Tasks
 - Send valid responses after any serial communication from the Teensy
   * Rockblock only responds after seeing the return character (\r)
 - Keep track of all uplink and downlink messages
@@ -60,12 +59,7 @@ Tasks:
 - Provide an interface for receiving downlink (MO) messages
   * Currently only visible in (USB) serial monitor
 
-TODO: 
-- Method for reading latest MO and/or all MO
-- Ability to change apparent signal strength (hardcoded to 5)
-- Unit tests for simulator (un/official?, discuss)
-
-Commands and Responses: 
+# Commands and Responses
 - AT
   * respond OK
 - AT+CSQ
