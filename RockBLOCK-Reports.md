@@ -24,7 +24,7 @@ The Rockblock Report Monitor is responsible for switching between the three type
 ## Introduction
 The Normal report downlinks a variety of satellite-specific general data. The specific values and data points from the sensors and Rockblok can be found in the table below.
 
-## Normal Report Structure
+## Structure
 *Format for downlinked data.*
 
 | Index              | Data                    | Min (if applicable) | Max (if applicable) |
@@ -64,7 +64,7 @@ The Normal report downlinks a variety of satellite-specific general data. The sp
 | report.size() - 2  | 254 (end flag 1)        |                     |                     |
 | report.size() - 2  | 255 (end flag 2)        |                     |                     |
 
-## Flight Code Processing
+## Processing
 In `MainControlLoop.cpp`, `normal_report_monitor.execute_on_time()` will be called every cycle. This will generate the report to be downlinked by filling in the `sfr::rockblock::normal_report`. Specifically, the function will first obtain the data necessary for generating the normal report. It will then continuously push the relevant information onto the `sfr::rockblock::normal_report` queue. It will then append the list of opcodes of received uplink commands, which is stored in `NormalReportMonitor::commands_received`, to the normal report. Finally, it will append the two end-of-downlink flags to the report. When the logic in [RockBlockReport Monitor](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/Rockblock-Report-Monitor) determines that it is time for a normal report to be downlinked, the generated report will be downlinked to the ground.
 
 ## Acknowledgement of Received Commands
@@ -74,21 +74,121 @@ Opcodes of received commands will be added to the normal report to help team mem
 
 ## Introduction
 
-In general, IMU Downlink is a piece of code that manages a buffer consisting of IMU gyro data.  The buffer, which is called `imu_dlink`, provides gyro data content for the [IMU Report](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/IMU-Downlink-Report-Flight-Code-End). The buffer is initialized inside the `imu` namespace of `sfr`. The buffer does not have a constant length. Instead, the gyro data will be continuously pushed into the buffer within a predefined time period. The buffer is a **deque** with type `uint8_t`. Whenever we need data from the buffer, we will pop the data from its back. 
+### IMU Downlink
 
-## How flight code process IMU Downlink in each command cycle
+In general, IMU Downlink is a piece of code that manages a buffer consisting of IMU gyro data.  The buffer, which is called `imu_dlink`, provides gyro data content for the IMU Report. The buffer is initialized inside the `imu` namespace of `sfr`. The buffer does not have a constant length. Instead, the gyro data will be continuously pushed into the buffer within a predefined time period. The buffer is a **deque** with type `uint8_t`. Whenever we need data from the buffer, we will pop the data from its back. 
 
-1. In MainControlLoop.cpp, the `imu_downlink` object will be called on the `execute_on_time()` function to start executing the IMU downlink report monitor;
-1. `IMUDownlink::execute()` in `IMUDownlink.cpp` will be called;
-1. Inside the `IMUDownlink::execute()`, the IMU gyro data will be pushed into the `imu_dlink` buffer if `sfr::imu::sample_gyro` is  `true`. `sfr::imu::smaple_gyro` is a condition to indicate whether we should downlink gyro data to our buffer or not. 
-1. To make `sfr::imu::sample_gyro` `true`, we need:
-   * Either the current mode is mandatory burns or regular burns, which is indicated by `sfr::mission::current_mode == sfr::mission::mandatoryBurns || sfr::mission::current_mode == sfr::mission::regularBurns`. This is controlled by [mission modes](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/Mission-Modes). 
-   * Right after successful deployment **AND** before deploying for 1 minute, which is indicated by `sfr::mission::deployed == true` and `millis() - sfr::mission::time_deployed > 60 * constants::time::one_second`.
-1. Before pushing the gyro data, we will:
-   * First use the `get_value()` from `sfr::imu::gyro_x_value`/`sfr::imu::gyro_y_value`/`sfr::imu::gyro_z_value` SensorReading object to get gyro values in float type
-   * Map the float imu value to a number between `sfr::imu::gyro_min` and `sfr::imu::gyro_max`. 
-1. After that, we will push the mapped gyro values to our `sfr::imu::imu_dlink` buffer by the push_front function (this is a default function for deque in cpp).  
-1. After deploying for 1 minute, we will stop pushing data to our `imu_dlink` buffer, indicated by setting the `sfr::imu::sample_gyro` to `false`. Also, we will set `sfr::imu::report_written` to `true` to indicate that we can start creating the IMU report fragments. 
+### IMU Report
+
+A whole IMU report consists of multiple IMU fragments(number varies). We need multiple downlinks to downlink each IMU report fragment (70 Bytes each with every byte represented in Hex). The IMU report fragments will be downlinked after we successfully downlinked the gyro data(gyro-x, gyro-y, gyro-z) to the IMU Downlink buffer. We downlink one fragment every command cycle and stop downlinking until the buffer(`imu_dlink` buffer) that we popped data from becomes empty. We didn’t expect the number of fragments to exceed the maximum capacity we set for it given we won’t downlink too much data, but we’ve taken care of this situation. 
+
+## Structure
+
+Sent: 70 Bytes (140 digits) <br>
+Report ID: 18 (in Hex, 1 Byte) <br>
+Fragment Number: starting from 00 (in Hex, 1 Byte) <br>
+Cycle the following  content: 
+* Gyro-x value (in Hex, 1 Byte)
+* Gyro-y value (in Hex, 1 Byte)
+* Gyro-z value (in Hex, 1 Byte) 
+22 complete cycles with 2 digits left over at the end <br>
+No endmark right now(if yes, expect to be FD in Hex, 1 Byte) <br>
+Example: <br>
+Given that we have 70 bytes, the report ID is 18, the fragment id is 00, the gyro-x value, gyro-y, and gyro-z values are all 7F, this report fragment should look like:
+`58007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F`
+
+## Processing
+
+1. `In MainControlLoop.cpp`, the `imudownlink_report_monitor` object will be called on the `execute_on_time()` function to start executing the IMU downlink report monitor;
+1. `IMUDownlinkReportMonitor::execute()` in `IMUDownlinkReportMonitor.cpp` will be called;
+1. The IMU report fragment will be downlinked if both `sfr::imu::report_downlinked` and `sfr::imu::report_written` are both true;
+   * To make `sfr::imu::report_downlinked` `true`, we need `sfr::rockblock::downlink_report_type` be equal to `report_type::imu_report` in `RockblockControlTask::dispatch_process_mt_status()` function, so that the we know it’s time to downlink the IMU report;
+   * To make  `sfr::imu::report_written` be `true`, we need to have IMU data be downlinked to the `imu_dlink` buffer for 60 seconds after successful deployment, which is indicated inside the `IMUDownlink::execute()` function;
+1. Inside the `IMUDownlinkReportMonitor::execute()`, function `create_imu_downlink_report(int fragment_number)` will be called to create one IMU downlink report fragment from the `imu_dlink` buffer
+   * Inside the `create_imu_downlink_report(int fragment_number)` function, we first push the IMU report ID to the `sfr::rockblock::imu_report`. The number will be pushed in decimal because it will be later convert to Hex in ground station side;
+   * Then we will push the fragment number to the `sfr::rockblock::imu_report`;
+   * Then we will push the gyro-x, gyro-y, gyro-z values in order to the `sfr::rockblock::imu_report`; 
+   * The gyro values will be popped out from the `imu_dlink` buffer as well; 
+   * We will have 22 complete cycles with 2 digits left over at the end;
+1. After successfully creation of one report fragment, `sfr::imu::report_ready` will become true to indicate successful downlinking; 
+1. `report_downlinked` will be set to `false` for the next downlink cycle;
+1. Outside the function `create_imu_downlink_report(int fragment_number)`, `sfr::imu::fragment_number` will be increased for the next fragment downlink;
+1. We will continue downlinking the IMU report fragment until: the `imu_dlink` buffer is empty, indicated by `sfr::imu::imu_dlink.size() == 0`; OR  the current fragment number is greater than the maximum number of fragments we could have, indicated by `sfr::imu::fragment_number >= sfr::imu::max_fragments`:
+   * In the first case, if `sfr::imu::imu_dlink.size()` is 0, the `imu_downlink` buffer is empty and all fragments have been downlinked. Then `sfr::imu::report_ready` will be set to false so that in the `RockblockReportMonitor::schedule_report()` function so that the main control logic knows it’s not the time to downlink the IMU report;
+   * In the second case, if `sfr::imu::fragment_number` is greater or reaches `sfr::imu::max_fragments`, we have reached the maximum capacity we could have for the fragments. Then `sfr::imu::report_ready` will be set to false so that in the `RockblockReportMonitor::schedule_report()` function so that the main control logic knows it’s not the time to downlink the IMU report. And `sfr::imu::fragment_number` will be reset to 0.
+
+## Testing
+
+### Rockblock Simulator Testing on FlatSat
+1. Make sure you are ESD-safe
+1. Connect your computer to the FlatSat with a cable 
+1. Turn on the power for teensy
+1. Make sure the environment is in the `env:simulator`:
+   <img width="649" alt="Screen Shot 2022-05-07 at 8 36 18 PM" src="https://user-images.githubusercontent.com/70693130/167276793-9d5c9ba8-41eb-4fe6-8c0a-d26a15499a82.png">
+
+1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your VSCode:
+   <img width="295" alt="Screen Shot 2022-05-07 at 7 25 35 PM" src="https://user-images.githubusercontent.com/70693130/167276749-4b8af9d6-e457-46fb-8afe-02550fe31dbc.png">
+   * If you didn’t ever see a message which asks you to press reset button, but instead saw a message in your terminal like: <br>
+     `Programming -----------------------------------------------------------` <br>
+     Then you have uploaded successfully.
+   * Otherwise, **Control + C** (either on Windows or on MacOS) to stop uploading and continue unscrew the flight screw to make sure you have turned on the CubeSat
+1. Click on the **PlatformIO: Serial Monitor** icon to start monitor/testing:<br>
+   <img width="180" alt="Screen Shot 2022-05-07 at 7 26 08 PM" src="https://user-images.githubusercontent.com/70693130/167276731-0aeecade-248f-4d4d-b12e-57deada7b15d.png">
+
+
+
+
+### Testing on EDU
+
+1. Make sure you are ESD-safe
+1. Turn on the CubeSat: 
+   * Unscrew the flight screw near the bottom of the CubeSat (this is on the side of the CubeSat, not on the bottom). Tutorial Video [here](https://drive.google.com/drive/u/0/folders/1JDcpxaenXvWm4sKCk75ih11eTTRuzLRT).  
+   * Continue unscrew until you see the tiny orange flash near the bottom (you need to look through the gap parallel to the top of the bottom)
+1. Connect CubeSat with your computer using a cable. 
+1. Make sure the environment is in env:teensy35.
+1. Upload the code to the teensy on the CubeSat by clicking the **“->”** symbol at the very bottom of your vscode (just like what you did for the test on FlatSat)
+   * If you didn’t ever see a message which asks you to press reset button, but instead saw a message in your terminal like: <br>
+     `Programming -----------------------------------------------------------` <br>
+     Then you have uploaded successfully.
+   * Otherwise, **Control + C** (either on Windows or on MacOS) to stop uploading and continue unscrew the flight screw to make sure you have turned on the CubeSat
+1. Put the CubeSat on the ESD-safe bag (a transparent backpack) and zip up
+1. Bring both the computer and the CubeSat to the 6th floor of Rhodes Hall
+   * This is because we have a better signal on the higher floors. 
+   * With your back to the elevator, you need to turn left until you see a gray door.
+   * Open the door and enter and you will see a large glass stairwell.
+   * Put the bag and computer on the gray platform near the glass.
+   * Make sure the antenna is facing to the sky (you might need to lay down the bag)
+1. Click on the `PlatformIO: Serial Monitor` icon to start monitor/testing
+
+
+### Addition: 
+
+For both testing, you may only want to print the message that is related to your own testing. What you need to do is to set a flag in the build_flags section of the `platformio.ini` file and format your print statements in the right way. In this way, the terminal will only show the prints within your flags, making your code more maintainable.  
+
+#### To set the flags right in your code: 
+1. Go to the file that you want to add print statements
+1. Add: 
+   >     #ifdef FLAG_NAME 
+   >     Serial.println(“whatever you want to print out”); 
+   >     #endif
+1.  Reminder:
+   * println = print + \n
+   * You can add as many print statements as you want between the `#ifdef FLAG_NAME` and `#endif`
+   * The `FLAG_NAME` is what you want to indicate in the build_flags section of the `platformio.ini` file
+
+#### To manage the flags in the `platformio.ini`:
+1. Go to `platformio.ini`
+1. Go to your intended env section 
+1. After the build_flags, add `-D FLAG_NAME`
+1. You can add as many flag names as you want. In this way the terminal will show the print statements under multiple flags. 
+
+
+The below example shows the scenario that I’m under the `env:simulator`, and I want to print my statements under both the flags `VERBOSE_IMUD` and `SIMULATOR`.  
+
+   <img width="348" alt="Screen Shot 2022-05-07 at 8 03 12 PM" src="https://user-images.githubusercontent.com/70693130/167276719-f1b37b86-3ebb-4861-8b7e-07384f4d075e.png">
+
+This screenshot shows how I set flags for my print statements inside the code for flag `VERBOSE`. 
+   <img width="570" alt="Screen Shot 2022-05-07 at 7 51 51 PM" src="https://user-images.githubusercontent.com/70693130/167276721-fc913ae2-c302-425e-ba4a-c83a8547aef7.png">
 
 # Camera Report
 
