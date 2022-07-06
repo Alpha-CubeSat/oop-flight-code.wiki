@@ -37,9 +37,11 @@ For example, if the orbit period is 100 minutes and the ACS mode max time is 5 m
 * In low power mode only allow normal reports 
 * One downlink period but alternate between the types of reports
 * Reset downlink period if
-    * have been checking signal quality for 1 minute
+    * have been attempting to downlink for 1 minute
     * successfully downlinked
-    * hard fault
+    * hard faulted twice
+
+TODO: Consider what happens if there are messages in the buffer when we downlink
 
 ### Initialization
 
