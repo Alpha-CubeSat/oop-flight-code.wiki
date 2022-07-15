@@ -9,10 +9,20 @@
 * Out of range checks should use averaged values
 * Setting sensor reading to isValid should clear averaged buffer
 
+Right now we have several SensorReadings that are actually averages. Raw values are placed in a buffer and then averaged. This average is placed in a SensorReading class.
+
+Because the values that we place in the buffer are raw and not a SensorReading object, we don't know if they are invalid. 
+
+Goal: We need a way to clear the buffer that is used to create the averaged SensorReading value if isValid() is called for that SensorReading value.
+
+
+
+
+
 # Testing 
 ## Flatsat Test
 * Use Arduino IDE or Putty to send commands using the RockBLOCK simulator
-    ** Command Sequence:
+    * Command Sequence:
     1. Deployment
     2. Armed
     3. Fire
