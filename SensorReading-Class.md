@@ -6,7 +6,7 @@ The SensorReading class is the team's current solution to handling sensor data a
 
 > Public
 > * `SensorReading(fault_index_type t, float x, bool fault)`: constructor of a SensorReading Object with the three arguments corresponding to the three fields above
-> * `get_value()`: returns the boolean value of the SensorReading object
+> * `get_value()`: returns the float value of the SensorReading object
 > * `is_valid()`: return `true` if the reading is valid and `false` othersise
 > * `set_valid()`: set the `fault_status` field to 0 to indicate valid reading; will also toggle the corresponding bit in `faults::fault_1/fault_2/fault_3`
 > * `set_invalid()`: set the `fault_status` field to 1 to indicate invalid reading; will also toggle the corresponding bit in `faults::fault_1/fault_2/fault_3`
