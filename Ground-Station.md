@@ -80,7 +80,7 @@ The Normal report downlinks a variety of satellite-specific general data.
 | 30                 | camera powered          |                     |                     |
 | ...                | opcodes of received commands|                     |                     |
 | report.size() - 2  | 254 (end flag 1)        |                     |                     |
-| report.size() - 2  | 255 (end flag 2)        |                     |                     |
+| report.size() - 1  | 255 (end flag 2)        |                     |                     |
 
 ### IMU Downlink Report
 
