@@ -16,10 +16,9 @@ If the autoformat github action fails upon push despite the above settings, inst
 
 ## Merging into Main
 All changes on main must be merged into local branches. 
-`
-git checkout main 
-git pull
-git checkout your_branch 
-git merge main 
-git push
-`
+
+`git checkout main` 
+`git pull`
+`git checkout your_branch` 
+`git merge main` 
+`git push`
