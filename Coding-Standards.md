@@ -13,3 +13,13 @@ In order to make the code pass, make sure autoformatting is set up properly in V
 `
 
 If the autoformat github action fails upon push despite the above settings, install clang-format by using `pip3 install clang-format==13` and then run `clang-format -i ./src/*.cpp ./src/*.hpp ./src/**/*.cpp ./src/**/*.hpp` in terminal to manually autoformat the source files and retry pushing the code. 
+
+## Merging into Main
+All changes on main must be merged into local branches. 
+`
+git checkout main 
+git pull
+git checkout your_branch 
+git merge main 
+git push
+`
