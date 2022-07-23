@@ -9,6 +9,9 @@
 * Out of range checks should use averaged values
 * Setting sensor reading to isValid should clear averaged buffer
 
+# Camera
+* Confirm that image resolution is correct before taking image
+
 Right now we have several SensorReadings that are actually averages. Raw values are placed in a buffer and then averaged. This average is placed in a SensorReading class.
 
 Because the values that we place in the buffer are raw and not a SensorReading object, we don't know if they are invalid. 
