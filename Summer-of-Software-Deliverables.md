@@ -12,15 +12,16 @@
 # Camera
 * Confirm that image resolution is correct before taking image
 
-Right now we have several SensorReadings that are actually averages. Raw values are placed in a buffer and then averaged. This average is placed in a SensorReading class.
-
-Because the values that we place in the buffer are raw and not a SensorReading object, we don't know if they are invalid. 
-
-Goal: We need a way to clear the buffer that is used to create the averaged SensorReading value if isValid() is called for that SensorReading value.
-
-
-
-
+# IMU
+* Whenever we are in a mode where the ACS is off, the IMU should also be off
+* Use sfr::imu::sample to control whether the IMU is on or off
+* Write method to turn IMU off (
+* Look at camera code to see how all pins to camera are pulled low- determine if this is necessary for the IMU with a power supply
+1. Determine current draw is with IMU initialized and sampling
+2. Determine current draw when IMU has never been initialized
+3. Determine current draw when IMU has been initialized but is not sampling
+* If there is a difference between 2 and 3 all pins to IMU should be pulled low
+* IMU should not be reinitialized every loop- might need to add local variables to determine if it is already on similar to camera powered.
 
 # Testing 
 ## Flatsat Test
