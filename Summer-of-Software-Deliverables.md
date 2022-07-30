@@ -15,7 +15,7 @@
 # IMU
 * Whenever we are in a mode where the ACS is off, the IMU should also be off
 * Use sfr::imu::sample to control whether the IMU is on or off
-* Write method to turn IMU off (
+* Write method to turn IMU off
 * Look at camera code to see how all pins to camera are pulled low- determine if this is necessary for the IMU with a power supply
 1. Determine current draw is with IMU initialized and sampling
 2. Determine current draw when IMU has never been initialized
