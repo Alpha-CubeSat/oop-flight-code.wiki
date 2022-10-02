@@ -327,6 +327,9 @@ TODO: Consider what happens if there are messages in the buffer when we downlink
 
 ![mission_modes-Page-2 drawio](https://user-images.githubusercontent.com/23509343/167739679-9fee0c5d-9691-47b9-878e-07fa240c50b7.png)
 
+## Diagram notes
+The transition from Mandatory Burns to Regular Burns is when the burn cycle has been completed X times.
+
 ## Outstanding Questions
 * Should alive signal allow for multiple RockBLOCK hard faults?
     * Allow for 3 hard faults
