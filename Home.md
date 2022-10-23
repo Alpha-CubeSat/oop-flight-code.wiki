@@ -60,9 +60,14 @@ Constants contains values that will never be changed. This prevents "magic numbe
 
 Q: What should I do if VSCode says, "Found Device But Unable to Read."
 
-A: You should mount the [00-teensy.rules](http://www.pjrc.com/teensy/00-teensy.rules) to the /etc/udev/rules.d Ubuntu directory
+A: You should mount the [00-teensy.rules](http://www.pjrc.com/teensy/00-teensy.rules) to the /etc/udev/rules.d Ubuntu directory.
 
-* You can either ask someone on the team for the file or go to this link to download the file: [http://www.pjrc.com/teensy/00-teensy.rules](http://www.pjrc.com/teensy/00-teensy.rules)
+* You can either ask someone on the team for the file or go to this link to download the file: [http://www.pjrc.com/teensy/00-teensy.rules](http://www.pjrc.com/teensy/00-teensy.rules).
 
-* use command "sudo mv ~/Downloads/00-teensy.rules /etc/udev/rules.d".
+* use command `sudo mv ~/Downloads/00-teensy.rules /etc/udev/rules.d`.
 * After that, restart the machine.
+
+
+Q: What should I do if I am getting an error on test files that use the line `#include "unity.h"`?
+
+A: Go to the platformio.ini file, and make sure that includes the line `lib_deps = throwtheswitch/Unity@^2.5.2` under `[env:debug]`.
