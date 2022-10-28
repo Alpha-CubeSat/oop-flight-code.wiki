@@ -26,3 +26,22 @@ All changes on main must be merged into local branches.
 `git merge main` 
 
 `git push`
+
+## Merging an Approved Pull Request
+Once reviewers have approved your code, merge into main locally and check it compiles before merging on Github
+
+`git checkout main`
+
+`git pull`
+
+`git checkout your_branch`
+
+`git merge main`
+
+`git push`
+
+***Check that your code compiles***
+
+Then, go to your approved pull request on Github, and click merge to main.
+
+Finally, delete the branch you were working on.
