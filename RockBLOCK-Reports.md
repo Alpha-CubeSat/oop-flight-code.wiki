@@ -94,7 +94,7 @@ Cycle the following  content:
 22 complete cycles with 2 digits left over at the end <br>
 No endmark right now(if yes, expect to be FD in Hex, 1 Byte) <br>
 Example: <br>
-Given that we have 70 bytes, the report ID is 18, the fragment id is 00, the gyro-x value, gyro-y, and gyro-z values are all 7F, this report fragment should look like:
+Given that we have 70 bytes, the report ID is 0x18, the fragment id is 0x00, the gyro-x value, gyro-y, and gyro-z values are all 0x7F, this report fragment should look like:
 `18007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F`
 
 ## Processing
