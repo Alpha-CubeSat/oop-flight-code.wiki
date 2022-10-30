@@ -84,7 +84,7 @@ The Normal report downlinks a variety of satellite-specific general data.
 
 ### IMU Downlink Report
 
-The IMU downlink report downlink a series of x, y, and z gyro values. These values help determine what the movement of the CubeSat is looking like in space and are a vital part of determining if the CubeSat is stable. There are 22 cycles of x, y, z, gyro values. 
+The IMU downlink report downlink a series of x, y, and z gyro values. These values help determine what the movement of the CubeSat is looking like in space and are a vital part of determining if the CubeSat is stable. There are 22 cycles of x, y, z, gyro values. Read further [here.](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/RockBLOCK-Reports#imu-report)
 
 *Format for downlinked data.*
 
