@@ -101,8 +101,8 @@ Given that we have 70 bytes, the report ID is 0x18, the fragment id is 0x00, the
 
 1. `In MainControlLoop.cpp`, the `imudownlink_report_monitor` object will be called on the `execute_on_time()` function to start executing the IMU downlink report monitor;
 1. `IMUDownlinkReportMonitor::execute()` in `IMUDownlinkReportMonitor.cpp` will be called;
-1. The IMU report fragment will be downlinked if both `sfr::imu::report_downlinked` and `sfr::imu::report_written` are both true;
-   * To make `sfr::imu::report_downlinked` `true`, we need `sfr::rockblock::downlink_report_type` be equal to `report_type::imu_report` in `RockblockControlTask::dispatch_process_mt_status()` function, so that the we know it’s time to downlink the IMU report;
+1. The IMU report fragment will be downlinked if `sfr::rockblock::imu_report` is empty, `sfr::imu::report_written` is true, and `fragment_number` is less than `sfr::imu::max_fragments`;
+   * `sfr::rockblock::imu_report` is cleared every time a fragment is transmitted. When this happens, we are able to load in the next fragment for transmission;
    * To make  `sfr::imu::report_written` be `true`, we need to have IMU data be pushed to the `imu_dlink` buffer for 60 seconds after successful deployment, which is indicated inside the `IMUDownlink::execute()` function;
 1. Inside the `IMUDownlinkReportMonitor::execute()`, function `create_imu_downlink_report(int fragment_number)` will be called to create one IMU downlink report fragment from the `imu_dlink` buffer
    * Inside the `create_imu_downlink_report(int fragment_number)` function, we first push the IMU report ID to the `sfr::rockblock::imu_report`. The number will be pushed in decimal because it will be later convert to Hex in ground station side;
@@ -111,7 +111,6 @@ Given that we have 70 bytes, the report ID is 0x18, the fragment id is 0x00, the
    * The gyro values will be popped out from the `imu_dlink` buffer as well; 
    * We will have 22 complete cycles with 2 digits left over at the end;
 1. After successfully creating one report fragment, `sfr::imu::report_ready` will become true to indicate successful report population; 
-1. `report_downlinked` will be set to `false` for the next downlink cycle;
 1. Outside the function `create_imu_downlink_report(int fragment_number)`, `sfr::imu::fragment_number` will be increased for the next fragment downlink;
 1. We will continue downlinking the IMU report fragment until: the `imu_dlink` buffer is empty, indicated by `sfr::imu::imu_dlink.size() == 0`; OR  the current fragment number is greater than the maximum number of fragments we could have, indicated by `sfr::imu::fragment_number >= sfr::imu::max_fragments`:
    * In the first case, if `sfr::imu::imu_dlink.size()` is 0, the `imu_dlink` buffer is empty and all fragments have been downlinked. Then `sfr::imu::report_ready` will be set to false so that in the `RockblockReportMonitor::schedule_report()` function so that the main control logic knows it’s not the time to downlink the IMU report;
