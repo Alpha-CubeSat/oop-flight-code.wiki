@@ -13,4 +13,15 @@ If a valid deployment reading is not detected by the end of both mandatory and r
 
 ![camera activation drawio (2)](https://user-images.githubusercontent.com/46331701/193477314-00ba317e-f78a-4f84-842d-4ef716b5d9c4.png)
 
+## Deployment
+
+# Burnwire Control Task
+
+One attempt is equivalent to the following:
+* burnwire 1 burns for 500 ms
+* delay for 1 second
+* burnwire 2 burns for 500 ms
+* delay for 2 seconds
+
+
 
