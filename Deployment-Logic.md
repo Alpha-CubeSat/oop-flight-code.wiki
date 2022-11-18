@@ -18,9 +18,9 @@ If a valid deployment reading is not detected by the end of both mandatory and r
 ### Burnwire Control Task
 
 One attempt is equivalent to the following:
-* burnwire 1 burns for 500 ms
+* burnwire 1 burns for 400 ms
 * delay for 1 second
-* burnwire 2 burns for 500 ms
+* burnwire 2 burns for 400 ms
 * delay for 2 seconds
 
 
