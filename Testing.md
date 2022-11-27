@@ -1,3 +1,13 @@
+# Unit Tests
+
+To efficiently run tests use the following flags:
+pio test -f "name of your test" -e "name of your environment"
+
+For example:
+pio test -f test_burnwire -e debug-linux
+
+Environments can be found in the .ini file. If pio is not recognized by your terminal click the "Platform: IO New Terminal" arrow icon next to the socket icon.
+
 # Nanoracks Tests
 
 ## Fault
