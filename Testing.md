@@ -8,6 +8,19 @@ pio test -f test_burnwire -e debug-linux
 
 Environments can be found in the .ini file. If pio is not recognized by your terminal click the "Platform: IO New Terminal" arrow icon next to the socket icon.
 
+# Simulator Tests
+
+## IMU Report
+
+Procedure: 
+1. switch the pio environment to "simulator" at the bottom bar of VSCode.
+2. On the first iteration of the main control loop, transition to mandatory burns as the mission mode
+3. Upload your code to the FlatSat
+4. Leave the FlatSat at rest for a couple seconds
+5. Then, carefully shake it a little bit
+6. Leave it at rest for the remainder of the data collection
+7. Once the simulator starts printing out the IMU reports it received, ensure the report values roughly match your actions with shaking the FlatSat. For example, if the instructions above were followed, the report should first have a lot of values close to "7D" (125) which represents zero rad/s. These should be followed by some larger and smaller values during the time the tester was shaking, then more 7D values at the end.
+
 # Nanoracks Tests
 
 ## Fault
