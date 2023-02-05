@@ -124,28 +124,24 @@ TODO: Consider what happens if there are messages in the buffer when we downlink
   <tbody>
     <tr>
       <th align="left">Mode</th>
-      <th align="left">Description</th>
       <th align="left">RockBLOCK Status</th>
       <th align="left">ACS Mode</th>
       <th align="left">IMU Status</th>
     </tr>
     <tr>
       <td>Normal</td>
-      <td align="left">The CubeSat performs </td>
       <td align="left">Sleep mode</td>
       <td align="left">Pointing or Simple</td>
       <td align="left">On</td>
     </tr>
     <tr>
       <td>Transmit</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Low Power</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
