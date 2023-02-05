@@ -163,28 +163,24 @@ TODO: Consider what happens if there are messages in the buffer when we downlink
   <tbody>
     <tr>
       <th align="left">Mode</th>
-      <th align="left">Description</th>
       <th align="left">RockBLOCK Status</th>
       <th align="left">ACS Mode</th>
       <th align="left">IMU Status</th>
     </tr>
     <tr>
       <td>Deployment Normal</td>
-      <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Pointing or Simple</td>
       <td align="left">On</td>
     </tr>
     <tr>
       <td>Deployment Transmit</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Deployment Low Power</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
@@ -202,28 +198,24 @@ TODO: Consider what happens if there are messages in the buffer when we downlink
   <tbody>
     <tr>
       <th align="left">Mode</th>
-      <th align="left">Description</th>
       <th align="left">RockBLOCK Status</th>
       <th align="left">ACS Mode</th>
       <th align="left">IMU Status</th>
     </tr>
     <tr>
       <td>Armed Normal</td>
-      <td align="left">TODO</td>
       <td align="left">Sleep Mode</td>
       <td align="left">Pointing or Simple</td>
       <td align="left">On</td>
     </tr>
     <tr>
       <td>Armed Transmit</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Armed Low Power</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
@@ -243,35 +235,30 @@ TODO: Consider what happens if there are messages in the buffer when we downlink
   <tbody>
     <tr>
       <th align="left">Mode</th>
-      <th align="left">Description</th>
       <th align="left">RockBLOCK Status</th>
       <th align="left">ACS Mode</th>
       <th align="left">IMU Status</th>
     </tr>
     <tr>
       <td>In Sun Normal</td>
-      <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Pointing or Simple</td>
       <td align="left">On</td>
     </tr>
     <tr>
       <td>In Sun Transmit</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>In Sun Low Power</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>In Sun Voltage Sensor Fault</td>
-      <td align="left">TODO</td>
       <td align="left">Downlink period of X minutes</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
@@ -285,35 +272,30 @@ TODO: Consider what happens if there are messages in the buffer when we downlink
   <tbody>
     <tr>
       <th align="left">Mode</th>
-      <th align="left">Description</th>
       <th align="left">RockBLOCK Status</th>
       <th align="left">ACS Mode</th>
       <th align="left">IMU Status</th>
     </tr>
     <tr>
       <td>Turn on Camera</td>
-      <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">Off</td>
     </tr>
     <tr>
       <td>Mandatory Burns</td>
-      <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">On</td>
     </tr>
     <tr>
       <td>Regular Burns</td>
-      <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">On</td>
     </tr>
     <tr>
       <td>Take Photo</td>
-      <td align="left">TODO</td>
       <td align="left">Sleep mode</td>
       <td align="left">Off</td>
       <td align="left">On</td>
