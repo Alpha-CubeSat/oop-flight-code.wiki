@@ -27,45 +27,49 @@ The Normal report downlinks a variety of satellite-specific general data. The sp
 ## Structure
 *Format for downlinked data.*
 
-| Index              | Data                    | Min (if applicable) | Max (if applicable) |
-| ------------------ | ----------------------- | ------------------- | ------------------- |
-| 0                  | 99 (normel report flag) | N/A                 | N/A                 |
+| Index              | Data                    | Min (if applicable) | Max (if applicable) | Units (if applicable) |
+| ------------------ | ----------------------- | ------------------- | ------------------- | ------------------- |
+| 0                  | 99 (normal report flag) | N/A                 | N/A                 |
 | 1                  | photoresistor covered   |                     |                     |
 | 2                  | button pressed          |                     |                     |
 | 3                  | mission mode            |                     |                     |
-| 4                  | burn wire fire          |                     |                     |
-| 5                  | burn wire arm           |                     |                     |
-| 6                  | burn wire time          | 0                   | 60000               |
-| 7                  | burn wire armed time    | 0                   | 86400000            |
-| 8                  | burn wire mode          |                     |                     |
-| 9                  | burn wire attempts      |                     | 10                  |
-| 10                 | downlink period         | 1000                | 172800000           |
-| 11                 | waiting message         |                     |                     |
-| 12                 | waiting command         |                     |                     |
-| 13                 | mag\_x                  | 0.0                 | 0.0                 |
-| 14                 | mag\_y                  | 0.0                 | 0.0                 |
-| 15                 | mag\_z                  | 0.0                 | 0.0                 |
-| 16                 | gyro\_x                 | 0.0                 | 0.0                 |
-| 17                 | gryo\_y                 | 0.0                 | 0.0                 |
-| 18                 | gyro\_z                 | 0.0                 | 0.0                 |
-| 19                 | light val               |                     |                     |
-| 20                 | temperature             |                     | 200                 |
-| 21                 | solar current           |                     | 500                 |
-| 22                 | in sun                  |                     |                     |
-| 23                 | acs mode                |                     |                     |
-| 24                 | voltage                 | 3                   | 5                   |
-| 25                 | fault mode              |                     |                     |
-| 26                 | fault1                  |                     |                     |
-| 27                 | fault2                  |                     |                     |
-| 28                 | fault3                  |                     |                     |
-| 29                 | take photo              |                     |                     |
-| 30                 | camera powered          |                     |                     |
-| ...                | opcodes of received commands|                     |                     |
-| report.size() - 2  | 254 (end flag 1)        |                     |                     |
-| report.size() - 2  | 255 (end flag 2)        |                     |                     |
+| 4                  | burnwire burn time      | 0                   | 5000                | milliseconds      |
+| 5                  | burnwire arm time       | 0                   | 864000000           | milliseconds      |
+| 6                  | burn wire mode          |                     |                     |      |
+| 7                  | burn wire attempts      |                     | 10                  |      |
+| 8                  | downlink period         | 60000               | 172800000           | milliseconds      |
+| 9                  | waiting message         |                     |                     |      |
+| 10                 | waiting command         |                     |                     |      |
+| 11                 | mag\_x                  | -150                | 150                 | microTesla      |
+| 12                 | mag\_y                  | -150                | 150                 | microTesla      |
+| 13                 | mag\_z                  | -150                | 150                 | microTesla      |
+| 14                 | gyro\_x                 | -5                  | 5                   | rad/s      |
+| 15                 | gryo\_y                 | -5                  | 5                   | rad/s      |
+| 16                 | gyro\_z                 | -5                  | 5                   | rad/s      |
+| 17                 | photoresistor           | 0                   | 1023                |      |
+| 18                 | temperature             | -50                 | 200                 | Celsius      |
+| 19                 | solar current           |                     |                     | mA      |
+| 20                 | in sun                  |                     |                     |      |
+| 21                 | voltage                 | 3                   | 5                   | Volts      |
+| 22                 | fault1                  |                     |                     |      |
+| 23                 | fault2                  |                     |                     |      |
+| 24                 | fault3                  |                     |                     |      |
+| 25                 | camera powered          |                     |                     |      |
+| 26                 | EEPROM boot counter     |                     |                     |      |
+| 27                 | packed sensor faults    |                     |                     |      |
+| 28                 | packed sensor faults 2  |                     |                     |      |
+| ...                | opcodes of received commands|                     |                     |        |
+| report.size() - 2  | 254 (end flag 1)        |                     |                     |      |
+| report.size() - 1  | 255 (end flag 2)        |                     |                     |      |
+
+Indices 27-28 are assigned encoded sensor validity data in a bitwise manner in the following order:
+
+27 — mag_x_average, mag_y_average, mag_z_average, gyro_x_average, gyro_y_average, gyro_z_average, temp_c_average, solar_current_average
+
+28 - 000000, voltage_average, photoresistor_average
 
 ## Processing
-In `MainControlLoop.cpp`, `normal_report_monitor.execute_on_time()` will be called every cycle. This will generate the report to be downlinked by filling in the `sfr::rockblock::normal_report`. Specifically, the function will first obtain the data necessary for generating the normal report. It will then continuously push the relevant information onto the `sfr::rockblock::normal_report` queue. It will then append the list of opcodes of received uplink commands, which is stored in `NormalReportMonitor::commands_received`, to the normal report. Finally, it will append the two end-of-downlink flags to the report. When the logic in [RockBlockReport Monitor](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/RockBLOCK-Reports#rockblock-report-monitor) determines that it is time for a normal report to be downlinked, the generated report will be downlinked to the ground.
+In `MainControlLoop.cpp`, `normal_report_monitor.execute_on_time()` will be called every cycle. This will generate the report to be downlinked by filling in the `sfr::rockblock::normal_report`. Specifically, the function will first obtain the data necessary for generating the normal report. It will then continuously push the relevant information onto the `sfr::rockblock::normal_report` queue. Sensor data that does not fit in a 1 btye integer will be packed using the mapping bounds above. It will then append the list of opcodes of received uplink commands, which is stored in `NormalReportMonitor::commands_received`, to the normal report. Finally, it will append the two end-of-downlink flags to the report. When the logic in [RockBlockReport Monitor](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/RockBLOCK-Reports#rockblock-report-monitor) determines that it is time for a normal report to be downlinked, the generated report will be downlinked to the ground.
 
 ## Acknowledgement of Received Commands
 Opcodes of received commands will be added to the normal report to help team members understand what the satellite has received. It will contain at most 15 commands since the last downlink, with each command's opcode taking two bytes. The positions of these opcodes could be found in the table above.
