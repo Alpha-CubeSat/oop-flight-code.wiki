@@ -48,7 +48,7 @@ Procedure:
 
 ## Code changes
 
-* Use Use E2E_TESTING Flag
+* Use the E2E_TESTING Flag by modifying an environment
 * Add the following to the execute of the MainControlLoop
     * `sfr::rockblock::downlink_period = 0;`
     * `sfr::acs::on_time = 0;`
