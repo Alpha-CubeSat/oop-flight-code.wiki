@@ -50,6 +50,6 @@ Procedure:
 
 * Use Use E2E_TESTING Flag
 * Add the following to the execute of the MainControlLoop
-`sfr::rockblock::downlink_period = 0;`
-`sfr::acs::on_time = 0;`
-`sfr::stabilization::max_time = 0;`
+    * `sfr::rockblock::downlink_period = 0;`
+    * `sfr::acs::on_time = 0;`
+    * `sfr::stabilization::max_time = 0;`
