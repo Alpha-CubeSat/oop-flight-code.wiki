@@ -303,7 +303,7 @@ TODO: Consider what happens if there are messages in the buffer when we downlink
 
 **Fix diagram to show transitions between each version of each mode rather than default mode**
 
-![mission_modes-Page-2 drawio](https://user-images.githubusercontent.com/23509343/167739679-9fee0c5d-9691-47b9-878e-07fa240c50b7.png)
+![mission_modes-Page-1 drawio](https://github.com/Alpha-CubeSat/oop-flight-code/assets/115089567/acda51d2-2902-4afe-adce-6a6cd877c349)
 
 ## Diagram notes
 The transition from Mandatory Burns to Regular Burns is when the burn cycle has been completed X times.
