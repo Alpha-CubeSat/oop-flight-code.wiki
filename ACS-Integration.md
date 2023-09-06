@@ -1,5 +1,5 @@
 Latest Libraries
-* ACS_Simulator/pc-sim
+* ACS/libs
 
 Latest Code
 * oop-flight-code/ACS
