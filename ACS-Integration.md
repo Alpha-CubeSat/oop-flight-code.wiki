@@ -1,5 +1,5 @@
 Latest Libraries
-* ACS -b libs
+* ACS -b `libs`
 
 Latest Code
 * oop-flight-code/ACS
