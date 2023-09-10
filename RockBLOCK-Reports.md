@@ -22,7 +22,7 @@ The Rockblock Report Monitor is responsible for switching between the three type
 # Normal Report
 
 ## Introduction
-The Normal report downlinks a variety of satellite-specific general data. The specific values and data points from the sensors and Rockblok can be found in the table below.
+The Normal report downlinks a variety of satellite-specific general data. The specific values and data points from the sensors and Rockblok can be found in the table below. The report may be as long as 70 bytes but can be as short as 33 bytes.
 
 ## Structure
 *Format for downlinked data.*
@@ -58,7 +58,9 @@ The Normal report downlinks a variety of satellite-specific general data. The sp
 | 26                 | EEPROM boot counter     |                     |                     |      |
 | 27                 | packed sensor faults    |                     |                     |      |
 | 28                 | packed sensor faults 2  |                     |                     |      |
-| ...                | opcodes of received commands|                     |                     |        |
+| [29...48]          | mission mode history    |                     |                     |      |
+| 49                 | delimiter ('0xAA')      |                     |                     |      |
+| [50...67]          | opcodes of received commands|                 |                     |      |
 | report.size() - 2  | 254 (end flag 1)        |                     |                     |      |
 | report.size() - 1  | 255 (end flag 2)        |                     |                     |      |
 
@@ -67,6 +69,8 @@ Indices 27-28 are assigned encoded sensor validity data in a bitwise manner in t
 27 — mag_x_average, mag_y_average, mag_z_average, gyro_x_average, gyro_y_average, gyro_z_average, temp_c_average, solar_current_average
 
 28 - 000000, voltage_average, photoresistor_average
+
+The contents of indices 30-70 will vary based on the length of the mission mode history (max 20 bytes/mission mode switches) and received opcode sections(max 18 bytes/9 opcodes). The numbering in the table above illustrates the maximum length state of 70 bytes. 
 
 ## Processing
 In `MainControlLoop.cpp`, `normal_report_monitor.execute_on_time()` will be called every cycle. This will generate the report to be downlinked by filling in the `sfr::rockblock::normal_report`. Specifically, the function will first obtain the data necessary for generating the normal report. It will then continuously push the relevant information onto the `sfr::rockblock::normal_report` queue. Sensor data that does not fit in a 1 btye integer will be packed using the mapping bounds above. It will then append the list of opcodes of received uplink commands, which is stored in `NormalReportMonitor::commands_received`, to the normal report. Finally, it will append the two end-of-downlink flags to the report. When the logic in [RockBlockReport Monitor](https://github.com/Alpha-CubeSat/oop-flight-code/wiki/RockBLOCK-Reports#rockblock-report-monitor) determines that it is time for a normal report to be downlinked, the generated report will be downlinked to the ground.
