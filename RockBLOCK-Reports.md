@@ -99,10 +99,11 @@ Cycle the following  content:
 * Gyro-x value (in Hex, 1 Byte)
 * Gyro-y value (in Hex, 1 Byte)
 * Gyro-z value (in Hex, 1 Byte) 
-22 complete cycles with 2 digits left over at the end <br>
+22 complete cycles total of 66 bytes <be>
+End Flag: 0xFE92 (in Hex, 2 Bytes) <br>
 Example: <br>
-Given that we have 70 bytes, the report ID is 0x18, the fragment id is 0x00, the gyro-x value, gyro-y, and gyro-z values are all 0x7F, this report fragment should look like:
-`18007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F`
+Given that we have 70 bytes, the report ID is 0x18, the fragment id is 0x00, the end flag is 0xFE92 the gyro-x value, gyro-y, and gyro-z values are all 0x7F, this report fragment should look like:
+`18007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7FFE92`
 
 ## Processing
 
