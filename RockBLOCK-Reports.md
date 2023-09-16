@@ -94,13 +94,12 @@ A whole IMU report consists of multiple IMU fragments(number varies). We need mu
 
 Sent: 70 Bytes (140 digits) <br>
 Report ID: 18 (in Hex, 1 Byte) <br>
-Fragment Number: starting from 00 (in Hex, 1 Byte) <br>
+Fragment Number: starting from 00 and increasing by 1 (in Hex, 1 Byte) <br>
 Cycle the following  content: 
 * Gyro-x value (in Hex, 1 Byte)
 * Gyro-y value (in Hex, 1 Byte)
 * Gyro-z value (in Hex, 1 Byte) 
 22 complete cycles with 2 digits left over at the end <br>
-No endmark right now(if yes, expect to be FD in Hex, 1 Byte) <br>
 Example: <br>
 Given that we have 70 bytes, the report ID is 0x18, the fragment id is 0x00, the gyro-x value, gyro-y, and gyro-z values are all 0x7F, this report fragment should look like:
 `18007F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F7F`
