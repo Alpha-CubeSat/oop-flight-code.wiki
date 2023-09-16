@@ -117,7 +117,7 @@ Given that we have 70 bytes, the report ID is 0x18, the fragment id is 0x00, the
    * Then we will push the fragment number to the `sfr::rockblock::imu_report`;
    * Then we will push the gyro-x, gyro-y, gyro-z values in order to the `sfr::rockblock::imu_report`; 
    * The gyro values will be popped out from the `imu_dlink` buffer as well; 
-   * We will have 22 complete cycles with 2 digits left over at the end;
+   * We will have 22 complete cycles;
 1. After successfully creating one report fragment, `sfr::imu::report_ready` will become true to indicate successful report population; 
 1. Outside the function `create_imu_downlink_report(int fragment_number)`, `sfr::imu::fragment_number` will be increased for the next fragment downlink;
 1. We will continue downlinking the IMU report fragment until: the `imu_dlink` buffer and the `imu_report` buffer are both empty, indicated by `sfr::imu::imu_dlink.size() == 0 && sfr::rockblock::imu_report.size() == 0`; OR  the current fragment number is greater than the maximum number of fragments we could have, indicated by `sfr::imu::fragment_number >= sfr::imu::max_fragments`:
