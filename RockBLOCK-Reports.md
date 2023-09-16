@@ -94,7 +94,7 @@ A whole IMU report consists of multiple IMU fragments(number varies). We need mu
 
 Sent: 70 Bytes (140 digits) <br>
 Report ID: 18 (in Hex, 1 Byte) <br>
-Fragment Number: starting from 00 and increasing by 1 (in Hex, 1 Byte) <be>
+Fragment Number: starting from 00 and increasing by 1 (in Hex, 1 Byte) <br>
 End Flag: 0xFE92 (in Hex, 2 Bytes) <br>
 Cycle the following  content: 
 * Gyro-x value (in Hex, 1 Byte)
