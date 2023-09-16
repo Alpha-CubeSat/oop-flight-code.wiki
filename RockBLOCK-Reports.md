@@ -88,7 +88,7 @@ In general, IMU Downlink is a piece of code that manages a buffer consisting of 
 
 ### IMU Report
 
-A whole IMU report consists of multiple IMU fragments(number varies). We need multiple downlinks to downlink each IMU report fragment (70 Bytes each with every byte represented in Hex). The IMU report fragments will be downlinked after we successfully populate the gyro data(gyro-x, gyro-y, gyro-z) to the IMU Downlink buffer. We downlink one fragment every command cycle and only stop downlinking when the buffer(`imu_dlink` buffer) that we popped data from becomes empty. We didn’t expect the number of fragments to exceed the maximum capacity we set for it given we won’t downlink too much data, but we’ve taken care of this situation. 
+A whole IMU report consists of multiple IMU fragments(number varies). We need multiple downlinks to downlink each IMU report fragment (70 Bytes each with every byte represented in Hex). The IMU report fragments will be downlinked after we successfully populate the gyro data(gyro-x, gyro-y, gyro-z) to the IMU Downlink buffer. We downlink one fragment every command cycle and only stop downlinking when the buffer(`imu_dlink` buffer) that we popped data from becomes empty. We didn’t expect the number of fragments to exceed the maximum capacity we set for it given we won’t downlink too much data, but we’ve taken care of this situation. There will be 18 fragments that add up to a total of 1,188 bytes of gyro data which is equivalent to 39.6 seconds. It is timed to 20 seconds before the door is opened, 9.6 seconds while the door is opening, and 10 seconds after the door is opened.
 
 ## Structure
 
