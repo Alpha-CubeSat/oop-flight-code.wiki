@@ -71,3 +71,8 @@ A: You should mount the [00-teensy.rules](http://www.pjrc.com/teensy/00-teensy.r
 Q: What should I do if I am getting an error on test files that use the line `#include "unity.h"`?
 
 A: Go to the platformio.ini file, and make sure that includes the line `lib_deps = throwtheswitch/Unity@^2.5.2` under `[env:debug]`.
+
+
+Q: What should I do if Platformio says "PlatformIO: Can not find working Python 3.6+ Interpreter. Please install the latest Python 3 and restart VSCode"?
+
+A: `sudo apt install python3-venv`
