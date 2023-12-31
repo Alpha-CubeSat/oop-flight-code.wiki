@@ -62,12 +62,12 @@ Procedure:
     }
 `
 
-`void enter_lp(MissionMode *lp_mode)
+```
+void enter_lp(MissionMode *lp_mode)
 {
     float voltage;
     if (!sfr::battery::voltage_average->is_valid() || (sfr::battery::voltage_average->get_value(&voltage) && voltage <= sfr::battery::min_battery.get_float())) {
         //sfr::mission::current_mode = lp_mode;
     }
 }
-
-`
+```
