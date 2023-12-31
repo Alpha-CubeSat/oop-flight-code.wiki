@@ -55,12 +55,13 @@ Procedure:
     * `sfr::stabilization::max_time = 0;`
 
 # ACS Testing without IMU
-`    // invalid readings from IMU
+```
+    // invalid readings from IMU
     if (sfr::imu::failed_times >= sfr::imu::failed_limit) {
         //sfr::mission::current_mode = mode;
         //sfr::acs::mode = (uint8_t)acs_mode_type::point;
     }
-`
+```
 
 ```
 void enter_lp(MissionMode *lp_mode)
@@ -70,4 +71,9 @@ void enter_lp(MissionMode *lp_mode)
         //sfr::mission::current_mode = lp_mode;
     }
 }
+```
+
+```
+    imu_valid = sfr::imu::gyro_x_value->get_value(&gyro_x) && sfr::imu::gyro_y_value->get_value(&gyro_y) && sfr::imu::gyro_z_value->get_value(&gyro_z) && sfr::imu::mag_x_value->get_value(&mag_x) && sfr::imu::mag_y_value->get_value(&mag_y) && sfr::imu::mag_z_value->get_value(&mag_z);
+    imu_valid = true;
 ```
